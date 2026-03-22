@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-квест: Секрет великого кузнеца</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --iron: #4a4e5c;
+            --steel: #6d7587;
+            --gold: #c9a44b;
+            --fire: #e66e3a;
+            --copper: #b87333;
+            --dark-bg: #2f2f2f;
+            --light-bg: #f5e6d3;
+            --success: #3a9b5e;
+            --error: #c03a2b;
+        }
+
+        body {
+            font-family: 'Cinzel', serif;
+            background: linear-gradient(145deg, #1a1a1a 0%, #3a3a3a 100%);
+            color: #e0d3b8;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            font-size: 20px;
+            line-height: 1.5;
+        }
+
+        .quest-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(4px);
+            padding: 10px 20px;
+        }
+
+        /* Шапка (минимальная) */
+        .header {
+            text-align: center;
+            margin-bottom: 5px;
+            padding-bottom: 3px;
+            border-bottom: 3px solid var(--gold);
+            box-shadow: 0 2px 8px rgba(201, 164, 75, 0.3);
+        }
+
+        .header h1 {
+            font-family: 'IM Fell English', serif;
+            font-size: 2.2rem;
+            color: var(--gold);
+            text-shadow: 3px 3px 0 #3a2a1a;
+            letter-spacing: 2px;
+        }
+
+        /* Прогресс-бар */
+        .progress-panel {
+            display: flex;
+            align-items: center;
+            background: #2a2a2a;
+            border: 2px solid var(--copper);
+            border-radius: 40px;
+            padding: 8px 18px;
+            margin-bottom: 8px;
+            box-shadow: inset 0 2px 5px #0a0a0a, 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .stage {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+
+        .progress-bar {
+            flex-grow: 1;
+            height: 16px;
+            background: #1e1e1e;
+            border-radius: 20px;
+            margin: 0 15px;
+            border: 1px solid var(--steel);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--fire), var(--gold));
+            border-radius: 20px;
+            transition: width 0.5s ease;
+        }
+
+        .score {
+            background: var(--iron);
+            padding: 5px 18px;
+            border-radius: 30px;
+            font-weight: 800;
+            color: var(--gold);
+            border: 2px solid var(--copper);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Область сцен */
+        .scene-area {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 10px 5px;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold) #2a2a2a;
+        }
+
+        .scene-area::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .scene-area::-webkit-scrollbar-track {
+            background: #2a2a2a;
+        }
+
+        .scene-area::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 5px;
+        }
+
+        .scene {
+            display: none;
+            animation: forgeFade 0.6s ease;
+        }
+
+        .scene.active {
+            display: block;
+        }
+
+        @keyframes forgeFade {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--gold);
+            border-left: 8px solid var(--fire);
+            padding-left: 20px;
+            margin: 10px 0 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+
+        h3 {
+            font-size: 1.8rem;
+            color: var(--copper);
+            margin: 15px 0 10px;
+            font-weight: 600;
+        }
+
+        /* Карточка персонажа (с большой фотографией) */
+        .character-card {
+            display: flex;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.6);
+            border: 3px solid var(--copper);
+            border-radius: 60px 20px 20px 60px;
+            margin: 25px 0;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.7), inset 0 0 15px #7a5a2e;
+        }
+
+        .character-avatar {
+            width: 180px;  /* большое фото */
+            height: 180px;
+            border-radius: 50%;
+            border: 5px solid var(--gold);
+            overflow: hidden;
+            flex-shrink: 0;
+            margin: 10px;
+            box-shadow: 0 0 0 3px black, 0 0 0 6px #6d4c2c;
+        }
+
+        .character-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .character-dialogue {
+            flex: 1;
+            padding: 20px;
+            background: rgba(30,30,30,0.8);
+            border-radius: 30px;
+            margin: 10px 20px 10px 10px;
+            border: 1px solid var(--gold);
+            font-size: 1.2rem;
+        }
+
+        .character-name {
+            font-size: 2rem;
+            color: var(--fire);
+            margin-bottom: 10px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Блоки заданий */
+        .forge-box {
+            background: #2b2b2b;
+            border: 3px solid var(--steel);
+            border-radius: 30px;
+            padding: 25px;
+            margin: 20px 0;
+            box-shadow: inset 0 0 20px #0a0a0a, 0 8px 0 #3e3e3e;
+        }
+
+        .task-box {
+            background: #3a2e22;
+            border: 3px solid var(--gold);
+            border-radius: 40px;
+            padding: 25px;
+            margin: 20px 0;
+            position: relative;
+        }
+
+        .task-box::before {
+            content: "⚒️";
+            position: absolute;
+            top: -18px;
+            left: 30px;
+            background: var(--iron);
+            padding: 5px 15px;
+            border-radius: 40px;
+            font-size: 1.8rem;
+            border: 2px solid var(--gold);
+        }
+
+        .math-example {
+            background: #1f1f1f;
+            padding: 25px;
+            border-radius: 30px;
+            border: 2px dashed var(--fire);
+            font-family: 'Courier New', monospace;
+            font-size: 1.4rem;
+        }
+
+        .input-answer {
+            background: #000;
+            border: 3px solid var(--gold);
+            color: #ffd966;
+            padding: 12px 20px;
+            border-radius: 60px;
+            width: 150px;
+            font-size: 1.6rem;
+            text-align: center;
+            font-weight: bold;
+            margin: 0 15px;
+            transition: all 0.3s;
+        }
+
+        .input-answer:focus {
+            border-color: var(--fire);
+            box-shadow: 0 0 20px #e66e3a;
+            outline: none;
+        }
+
+        .btn {
+            background: linear-gradient(145deg, #6d4c2c, #3f2a1a);
+            border: 3px solid var(--gold);
+            color: #ffecb3;
+            padding: 15px 40px;
+            border-radius: 60px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 0 #2f1e0f;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 8px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #2f1e0f;
+            background: linear-gradient(145deg, #8f6239, #5a3e24);
+        }
+
+        .btn-next {
+            background: linear-gradient(145deg, #2b6e4c, #1d4a33);
+            border-color: #8abf9e;
+            box-shadow: 0 6px 0 #123d2a;
+        }
+
+        .btn-prev {
+            background: linear-gradient(145deg, #9e5c4a, #6d3b2b);
+            border-color: #d17a5a;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 3px solid var(--steel);
+        }
+
+        .feedback {
+            padding: 15px;
+            border-radius: 30px;
+            margin: 15px 0;
+            display: none;
+            font-size: 1.4rem;
+            font-weight: 600;
+            border: 3px solid;
+        }
+
+        .correct {
+            background: #1c4127;
+            border-color: #2e8b57;
+            color: #b6e6b6;
+        }
+
+        .incorrect {
+            background: #5e2e2e;
+            border-color: #b34141;
+            color: #f5b5b5;
+        }
+
+        .algorithm-list {
+            list-style: none;
+            counter-reset: step;
+        }
+
+        .algorithm-list li {
+            counter-increment: step;
+            margin: 15px 0;
+            padding-left: 60px;
+            position: relative;
+            font-size: 1.3rem;
+        }
+
+        .algorithm-list li::before {
+            content: counter(step);
+            background: var(--fire);
+            color: black;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: -5px;
+            border: 3px solid var(--gold);
+        }
+
+        .treasure {
+            text-align: center;
+            background: #3d3522;
+            border: 6px double gold;
+            border-radius: 70px;
+            padding: 35px;
+            margin: 30px 0;
+            animation: glow 2s infinite;
+        }
+
+        @keyframes glow {
+            0% { box-shadow: 0 0 10px gold; }
+            50% { box-shadow: 0 0 30px gold; }
+            100% { box-shadow: 0 0 10px gold; }
+        }
+
+        .final-results {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .result-card {
+            background: #1f1f1f;
+            border: 3px solid var(--gold);
+            padding: 25px;
+            border-radius: 30px;
+            min-width: 200px;
+        }
+
+        .result-card h4 {
+            font-size: 1.8rem;
+            color: var(--fire);
+        }
+
+        .result-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+        }
+
+        @media (max-width: 1000px) {
+            body { font-size: 18px; }
+            .character-avatar { width: 140px; height: 140px; }
+        }
+    </style>
+</head>
+<body>
+<div class="quest-container">
+    <div class="header">
+        <h1><i class="fas fa-hammer"></i> Секрет великого кузнеца <i class="fas fa-gem"></i></h1>
+    </div>
+
+    <div class="progress-panel">
+        <span class="stage" id="stageDisplay">Горн 1/8</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="score"><i class="fas fa-coins"></i> <span id="scoreDisplay">0</span></div>
+    </div>
+
+    <div class="scene-area" id="sceneArea">
+        <!-- СЦЕНА 1: Вступление -->
+        <div class="scene active" id="scene1">
+            <h2><i class="fas fa-dungeon"></i> В кузнице Громобоя</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_1280.png" alt="Кузнец"></div>
+                <div class="character-dialogue">
+                    <div class="character-name"><i class="fas fa-crown"></i> Кузнец Громобой</div>
+                    <p>«Здравствуй, путник! Я — Громобой, лучший кузнец королевства. Мой магический молот, выкованный с секретным приёмом деления металла, похитил злой колдун Завидус. Без него я не могу делить слитки на равные части для зачарованного оружия. Помоги мне вернуть молот, пройдя 8 испытаний кузнечного мастерства!»</p>
+                </div>
+            </div>
+            <div class="forge-box">
+                <h3>Твоя задача</h3>
+                <p>Изучи приёмы письменного деления на однозначное число, решай примеры и задачи, чтобы доказать колдуну, что ты достоин владеть секретом. В конце тебя ждёт награда.</p>
+            </div>
+            <div class="nav-buttons">
+                <div></div>
+                <button class="btn btn-next" onclick="nextScene()"><i class="fas fa-play"></i> Начать</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 2: Актуализация (числовая цепочка) -->
+        <div class="scene" id="scene2">
+            <h2><i class="fas fa-brain"></i> Испытание 1: Горн разума</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/20/11/avatar-1295575_1280.png" alt="Молоток"></div>
+                <div class="character-dialogue">
+                    <div class="character-name"><i class="fas fa-child"></i> Молоток (ученик)</div>
+                    <p>«Прежде чем работать с большими числами, нужно размять ум. Восстанови числовую цепочку, чтобы разжечь горн!»</p>
+                </div>
+            </div>
+            <div class="task-box">
+                <div class="math-example">
+                    <p>🔹 8 × 3 = ▢ → ▢ + 16 = ▢ → ▢ : 4 = ▢ → ▢ × 50 = <input type="number" class="input-answer" id="chain1" placeholder="?"></p>
+                    <p>🔹 64 : 4 = ▢ → ▢ × 6 = ▢ → ▢ - 112 = ▢ → ▢ + 350 = <input type="number" class="input-answer" id="chain2" placeholder="?"></p>
+                </div>
+                <button class="btn" onclick="checkChain()"><i class="fas fa-check"></i> Проверить</button>
+                <div class="feedback" id="chainFeedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()"><i class="fas fa-arrow-left"></i> Назад</button>
+                <button class="btn btn-next" id="next2" disabled onclick="nextScene()"><i class="fas fa-arrow-right"></i> Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 3: Изучение алгоритма деления -->
+        <div class="scene" id="scene3">
+            <h2><i class="fas fa-book-open"></i> Испытание 2: Свиток алгоритма</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_1280.png" alt="Кузнец"></div>
+                <div class="character-dialogue">
+                    <div class="character-name"><i class="fas fa-crown"></i> Громобой</div>
+                    <p>«Секрет деления уголком передавался в нашем роду веками. Запомни шаги!»</p>
+                </div>
+            </div>
+            <div class="forge-box">
+                <h3>Алгоритм деления на однозначное число (в столбик)</h3>
+                <ul class="algorithm-list">
+                    <li>Выделяю первое неполное делимое (начинаю с сотен).</li>
+                    <li>Определяю количество цифр в частном.</li>
+                    <li>Делю сотни: нахожу цифру, умножаю, вычитаю.</li>
+                    <li>Сношу десятки, продолжаю деление.</li>
+                    <li>Сношу единицы, делю до конца.</li>
+                    <li>Читаю ответ. Проверяю умножением.</li>
+                </ul>
+                <p><strong>Пример:</strong> 864 : 2 = ? (864 ÷ 2 = 432)</p>
+                <p><i class="fas fa-pen"></i> Запиши в тетрадь. Теперь попробуем сами.</p>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()"><i class="fas fa-arrow-left"></i> Назад</button>
+                <button class="btn btn-next" onclick="nextScene()"><i class="fas fa-arrow-right"></i> Продолжить</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 4: Первичное закрепление (примеры у доски) -->
+        <div class="scene" id="scene4">
+            <h2><i class="fas fa-hammer"></i> Испытание 3: Кузница примеров</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/20/11/avatar-1295575_1280.png" alt="Молоток"></div>
+                <div class="character-dialogue">
+                    <div class="character-name"><i class="fas fa-child"></i> Молоток</div>
+                    <p>«Реши примеры, используя алгоритм. Каждый верный ответ раскалит угли!»</p>
+                </div>
+            </div>
+            <div class="task-box">
+                <div class="math-example">
+                    <p>936 : 3 = <input type="number" class="input-answer" id="ex1"></p>
+                    <p>486 : 2 = <input type="number" class="input-answer" id="ex2"></p>
+                    <p>848 : 4 = <input type="number" class="input-answer" id="ex3"></p>
+                </div>
+                <button class="btn" onclick="checkPrimary()"><i class="fas fa-check"></i> Проверить</button>
+                <div class="feedback" id="primaryFeedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()">Назад</button>
+                <button class="btn btn-next" id="next4" disabled onclick="nextScene()">Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 5: Задача про мешки с картофелем (№6 из учебника) -->
+        <div class="scene" id="scene5">
+            <h2><i class="fas fa-sack"></i> Испытание 4: Мешки с углём</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_1280.png" alt="Кузнец"></div>
+                <div class="character-dialogue">
+                    <div class="character-name">Громобой</div>
+                    <p>«В 8 мешках 400 кг угля. Сколько мешков нужно, чтобы привезти 500 кг?»</p>
+                </div>
+            </div>
+            <div class="task-box">
+                <p>1) Масса одного мешка: 400 ÷ 8 = <input type="number" class="input-answer" id="bagStep1"></p>
+                <p>2) Количество мешков для 500 кг: 500 ÷ ▢ = <input type="number" class="input-answer" id="bagStep2"></p>
+                <p>Ответ: <input type="number" class="input-answer" id="bagAnswer"> мешков.</p>
+                <button class="btn" onclick="checkBags()"><i class="fas fa-check"></i> Проверить</button>
+                <div class="feedback" id="bagFeedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()">Назад</button>
+                <button class="btn btn-next" id="next5" disabled onclick="nextScene()">Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 6: Самостоятельная работа (примеры + проверка) -->
+        <div class="scene" id="scene6">
+            <h2><i class="fas fa-user-cog"></i> Испытание 5: Самостоятельная ковка</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/20/11/avatar-1295575_1280.png" alt="Молоток"></div>
+                <div class="character-dialogue">
+                    <div class="character-name">Молоток</div>
+                    <p>«Теперь сам! Вычисли и сделай проверку умножением (результат проверки не вводи, просто реши примеры).»</p>
+                </div>
+            </div>
+            <div class="task-box">
+                <div class="math-example">
+                    <p>892 : 4 = <input type="number" class="input-answer" id="ind1"></p>
+                    <p>546 : 2 = <input type="number" class="input-answer" id="ind2"></p>
+                    <p>429 : 3 = <input type="number" class="input-answer" id="ind3"></p>
+                    <p>847 : 7 = <input type="number" class="input-answer" id="ind4"></p>
+                </div>
+                <button class="btn" onclick="checkIndependent()"><i class="fas fa-check"></i> Проверить</button>
+                <div class="feedback" id="indFeedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()">Назад</button>
+                <button class="btn btn-next" id="next6" disabled onclick="nextScene()">Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 7: Уравнения (сортировка и решение) -->
+        <div class="scene" id="scene7">
+            <h2><i class="fas fa-equals"></i> Испытание 6: Весы судьбы</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_1280.png" alt="Кузнец"></div>
+                <div class="character-dialogue">
+                    <div class="character-name">Громобой</div>
+                    <p>«Реши уравнения. В ответ введи только число (корень).»</p>
+                </div>
+            </div>
+            <div class="forge-box">
+                <p>x · 18 = 90  → x = <input type="number" class="input-answer" id="eq1"></p>
+                <p>14 · x = 56  → x = <input type="number" class="input-answer" id="eq2"></p>
+                <p>72 : x = 12  → x = <input type="number" class="input-answer" id="eq3"></p>
+                <p>26 · x = 52  → x = <input type="number" class="input-answer" id="eq4"></p>
+                <button class="btn" onclick="checkEquations()"><i class="fas fa-check"></i> Проверить</button>
+                <div class="feedback" id="eqFeedback"></div>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()">Назад</button>
+                <button class="btn btn-next" id="next7" disabled onclick="nextScene()">Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 8: Финал и рефлексия -->
+        <div class="scene" id="scene8">
+            <h2><i class="fas fa-trophy"></i> Возвращение молота</h2>
+            <div class="character-card">
+                <div class="character-avatar"><img src="https://cdn.pixabay.com/photo/2016/03/31/19/58/avatar-1295429_1280.png" alt="Кузнец"></div>
+                <div class="character-dialogue">
+                    <div class="character-name">Громобой</div>
+                    <p>«Ты прошёл все испытания! Секрет деления снова с нами. Вот твоя награда — малый молот учения.»</p>
+                </div>
+            </div>
+            <div class="treasure" id="finalResult">
+                <h3>⚒️ Итог квеста ⚒️</h3>
+                <div class="final-results">
+                    <div class="result-card"><h4>Очки</h4><div class="result-value" id="finalScore">0</div></div>
+                    <div class="result-card"><h4>Оценка</h4><div class="result-value" id="finalGrade">2</div></div>
+                </div>
+                <p style="font-size:1.4rem; margin-top:20px;">Что нового узнал? Какое задание понравилось больше всего?</p>
+            </div>
+            <div class="algorithm-list" style="background:#2b2b2b; padding:20px; border-radius:30px;">
+                <li>Запомни алгоритм деления!</li>
+                <li>Проверяй умножением.</li>
+                <li>Тренируйся каждый день.</li>
+            </div>
+            <div class="nav-buttons">
+                <button class="btn btn-prev" onclick="prevScene()">Назад</button>
+                <button class="btn" onclick="location.reload()"><i class="fas fa-redo-alt"></i> Начать заново</button>
+                <button class="btn btn-next" onclick="shareResult()"><i class="fas fa-share-alt"></i> Поделиться</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentScene = 1;
+    const totalScenes = 8;
+    let score = 0;
+
+    const sceneElements = document.querySelectorAll('.scene');
+    const progressFill = document.getElementById('progressFill');
+    const stageDisplay = document.getElementById('stageDisplay');
+    const scoreSpan = document.getElementById('scoreDisplay');
+
+    function updateUI() {
+        // переключение активной сцены
+        sceneElements.forEach((s, idx) => {
+            s.classList.toggle('active', idx+1 === currentScene);
+        });
+        // прогресс
+        let percent = (currentScene / totalScenes) * 100;
+        progressFill.style.width = percent + '%';
+        stageDisplay.innerText = `Горн ${currentScene}/${totalScenes}`;
+        scoreSpan.innerText = score;
+    }
+
+    function nextScene() {
+        if (currentScene < totalScenes) {
+            currentScene++;
+            updateUI();
+            if (currentScene === totalScenes) showFinalResults();
+        }
+    }
+
+    function prevScene() {
+        if (currentScene > 1) {
+            currentScene--;
+            updateUI();
+        }
+    }
+
+    // Валидация очков и разблокировка кнопок
+    function addScore(points, nextBtnId) {
+        score += points;
+        scoreSpan.innerText = score;
+        document.getElementById(nextBtnId).disabled = false;
+    }
+
+    // Сцена 2: цепочка
+    function checkChain() {
+        let chain1 = parseInt(document.getElementById('chain1').value);
+        let chain2 = parseInt(document.getElementById('chain2').value);
+        let fb = document.getElementById('chainFeedback');
+        if (chain1 === 500 && chain2 === 350) {
+            fb.innerHTML = '<div class="correct"><i class="fas fa-check"></i> Цепочка верна! +2 очка</div>';
+            fb.style.display = 'block';
+            addScore(2, 'next2');
+        } else {
+            fb.innerHTML = '<div class="incorrect"><i class="fas fa-times"></i> Ошибка. Подсказка: (8*3+16)/4*50 = 500; (64/4*6-112)+350 = 350</div>';
+            fb.style.display = 'block';
+        }
+    }
+
+    // Сцена 4: примеры первичные
+    function checkPrimary() {
+        let ex1 = parseInt(document.getElementById('ex1').value);
+        let ex2 = parseInt(document.getElementById('ex2').value);
+        let ex3 = parseInt(document.getElementById('ex3').value);
+        let fb = document.getElementById('primaryFeedback');
+        let correct = 0;
+        if (ex1 === 312) correct++;
+        if (ex2 === 243) correct++;
+        if (ex3 === 212) correct++;
+        if (correct === 3) {
+            fb.innerHTML = '<div class="correct">Все примеры верно! +3 очка</div>';
+            fb.style.display = 'block';
+            addScore(3, 'next4');
+        } else {
+            fb.innerHTML = `<div class="incorrect">Правильно ${correct} из 3. Проверь: 936:3=312, 486:2=243, 848:4=212</div>`;
+            fb.style.display = 'block';
+        }
+    }
+
+    // Сцена 5: задача про мешки
+    function checkBags() {
+        let s1 = parseInt(document.getElementById('bagStep1').value);
+        let s2 = parseInt(document.getElementById('bagStep2').value);
+        let ans = parseInt(document.getElementById('bagAnswer').value);
+        let fb = document.getElementById('bagFeedback');
+        if (s1 === 50 && s2 === 10 && ans === 10) {
+            fb.innerHTML = '<div class="correct">Верно! +3 очка</div>';
+            fb.style.display = 'block';
+            addScore(3, 'next5');
+        } else {
+            fb.innerHTML = '<div class="incorrect">Ошибка. Решение: 1) 400:8=50 кг в мешке; 2) 500:50=10 мешков.</div>';
+            fb.style.display = 'block';
+        }
+    }
+
+    // Сцена 6: самостоятельная (892:4=223, 546:2=273, 429:3=143, 847:7=121)
+    function checkIndependent() {
+        let a1 = parseInt(document.getElementById('ind1').value);
+        let a2 = parseInt(document.getElementById('ind2').value);
+        let a3 = parseInt(document.getElementById('ind3').value);
+        let a4 = parseInt(document.getElementById('ind4').value);
+        let fb = document.getElementById('indFeedback');
+        let corr = 0;
+        if (a1 === 223) corr++;
+        if (a2 === 273) corr++;
+        if (a3 === 143) corr++;
+        if (a4 === 121) corr++;
+        if (corr === 4) {
+            fb.innerHTML = '<div class="correct">Превосходно! +4 очка</div>';
+            fb.style.display = 'block';
+            addScore(4, 'next6');
+        } else {
+            fb.innerHTML = `<div class="incorrect">Верно ${corr} из 4. Правильные ответы: 223, 273, 143, 121</div>`;
+            fb.style.display = 'block';
+        }
+    }
+
+    // Сцена 7: уравнения
+    function checkEquations() {
+        let e1 = parseInt(document.getElementById('eq1').value);
+        let e2 = parseInt(document.getElementById('eq2').value);
+        let e3 = parseInt(document.getElementById('eq3').value);
+        let e4 = parseInt(document.getElementById('eq4').value);
+        let fb = document.getElementById('eqFeedback');
+        let corr = 0;
+        if (e1 === 5) corr++;
+        if (e2 === 4) corr++;
+        if (e3 === 6) corr++;
+        if (e4 === 2) corr++;
+        if (corr === 4) {
+            fb.innerHTML = '<div class="correct">Все корни верны! +4 очка</div>';
+            fb.style.display = 'block';
+            addScore(4, 'next7');
+        } else {
+            fb.innerHTML = `<div class="incorrect">Правильно ${corr} из 4. Ответы: x=5, x=4, x=6, x=2</div>`;
+            fb.style.display = 'block';
+        }
+    }
+
+    function showFinalResults() {
+        let grade = 2;
+        if (score >= 16) grade = 5;
+        else if (score >= 12) grade = 4;
+        else if (score >= 8) grade = 3;
+        document.getElementById('finalScore').innerText = score;
+        document.getElementById('finalGrade').innerText = grade;
+    }
+
+    function shareResult() {
+        let grade = 2;
+        if (score >= 16) grade = 5;
+        else if (score >= 12) grade = 4;
+        else if (score >= 8) grade = 3;
+        let msg = `Я прошёл квест «Секрет великого кузнеца» с результатом ${score} очков и оценкой ${grade}! Попробуй и ты!`;
+        if (navigator.share) {
+            navigator.share({ title: 'Математический квест', text: msg });
+        } else {
+            navigator.clipboard.writeText(msg).then(() => alert('Результат скопирован!'));
+        }
+    }
+
+    // клавиатурная навигация (опционально)
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') nextScene();
+        else if (e.key === 'ArrowLeft') prevScene();
+    });
+
+    updateUI();
+</script>
+</body>
+</html>

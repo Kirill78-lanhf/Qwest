@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математические веб-квесты | 3 класс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600;700&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="page-transition"></div>
+    
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>Математика 3 класс</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active">Главная</a></li>
+                    <li><a href="about.html" class="nav-link">О веб-квестах</a></li>
+                    <li><a href="#quests" class="nav-link">Все квесты</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content fade-in">
+                <h1 class="hero-title">Математические веб-квесты для 3 класса</h1>
+                <p class="hero-subtitle">Интерактивные приключения в мире чисел и логики</p>
+                <div class="hero-buttons">
+                    <a href="about.html" class="btn btn-primary pulse">Узнать о веб-квестах</a>
+                    <a href="#quests" class="btn btn-secondary">Начать приключение</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="math-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <div class="math-icon">
+                    <i class="fas fa-puzzle-piece"></i>
+                </div>
+                <div class="math-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+   
+    
+    <section id="quests" class="quests-section">
+        <div class="container">
+            <h2 class="section-title slide-in-left">Веб-квесты по математике</h2>
+            <p class="section-subtitle">Выберите одно из 8 увлекательных приключений</p>
+            
+            <div class="quests-grid">
+    <!-- Квест 1 -->
+    <div class="quest-card scale-up">
+        <div class="quest-header">
+            <div class="quest-number">01</div>
+            <div class="quest-difficulty easy"></div>
+        </div>
+        <h3 class="quest-title">Тайна умножения в королевстве Математики</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>45 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Группы</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Алгоритм письменного умножения на однозначное число</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Освоение алгоритма письменного умножения трёхзначных чисел на однозначные</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/квест 1/quest1.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 2 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.1s;">
+        <div class="quest-header">
+            <div class="quest-number">02</div>
+            <div class="quest-difficulty easy"></div>
+        </div>
+        <h3 class="quest-title">Тайна великого кузнеца</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>45 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Пары</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Алгоритм письменного деления на однозначное число</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Формирование навыка письменного деления трёхзначных чисел на однозначные</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/квест22.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 3 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.2s;">
+        <div class="quest-header">
+            <div class="quest-number">03</div>
+            <div class="quest-difficulty medium"></div>
+        </div>
+        <h3 class="quest-title">Путешествие на остров сокровищ</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>40 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Группы/пары</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p> Проверка деления умножением</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Формирование умений выполнять проверку деления с помощью умножения </p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/квест33.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 4 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.3s;">
+        <div class="quest-header">
+            <div class="quest-number">04</div>
+            <div class="quest-difficulty easy"></div>
+        </div>
+        <h3 class="quest-title">Храм забытых углов</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>50 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Группы/пары</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Виды треугольников</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p> формирование знаний о разностороннем, равнобедренном и равностороннем треугольнике.</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/квест44.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 5 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.4s;">
+        <div class="quest-header">
+            <div class="quest-number">05</div>
+            <div class="quest-difficulty medium"></div>
+        </div>
+        <h3 class="quest-title">Секреты периметра и площади</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>55 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Индивидуально</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Периметр и площадь прямоугольника</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Научиться вычислять периметр и площадь прямоугольника</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/quest5.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 6 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.5s;">
+        <div class="quest-header">
+            <div class="quest-number">06</div>
+            <div class="quest-difficulty hard"></div>
+        </div>
+        <h3 class="quest-title">Лабиринт логических задач</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>60 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Группы/пары</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Решение логических задач и уравнений</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Развитие логического мышления и навыков решения нестандартных задач</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/quest6.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 7 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.6s;">
+        <div class="quest-header">
+            <div class="quest-number">07</div>
+            <div class="quest-difficulty medium"></div>
+        </div>
+        <h3 class="quest-title">Таинство единиц измерения</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>45 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Индивидуально</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Единицы измерения длины, массы, времени</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Освоение перевода единиц измерения и их практическое применение</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/quest7.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Квест 8 -->
+    <div class="quest-card scale-up" style="animation-delay: 0.7s;">
+        <div class="quest-header">
+            <div class="quest-number">08</div>
+            <div class="quest-difficulty easy"></div>
+        </div>
+        <h3 class="quest-title">Сокровища математических законов</h3>
+        <div class="quest-meta">
+            <div class="meta-item">
+                <i class="fas fa-clock"></i>
+                <span>50 минут</span>
+            </div>
+            <div class="meta-item">
+                <i class="fas fa-users"></i>
+                <span>Индивидуально/пары</span>
+            </div>
+        </div>
+        <div class="quest-content">
+            <div class="quest-theme">
+                <i class="fas fa-book"></i>
+                <div>
+                    <strong>Тема:</strong>
+                    <p>Переместительный и сочетательный законы</p>
+                </div>
+            </div>
+            <div class="quest-goal">
+                <i class="fas fa-bullseye"></i>
+                <div>
+                    <strong>Цель:</strong>
+                    <p>Понимание и применение математических законов для упрощения вычислений</p>
+                </div>
+            </div>
+        </div>
+        <div class="quest-footer">
+            <a href="quests/quest8.html" class="quest-link">
+                <span>Подробнее о квесте</span>
+                <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</div>
+            
+            <div class="info-box slide-in-right">
+                <i class="fas fa-info-circle"></i>
+                <p>Каждый веб-квест ведет на отдельную страницу с подробным описанием и ссылкой на Google Sites с интерактивными заданиями.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>Математические веб-квесты</span>
+                </div>
+                <p class="footer-text">Интерактивный образовательный проект для 3 класса</p>
+                <div class="footer-links">
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О веб-квестах</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

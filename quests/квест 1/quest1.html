@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-квест: Тайна умножения в королевстве Математики</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --math-bg: #e9f5ff;
+            --character-king: #7209b7;
+            --character-princess: #f72585;
+        }
+        
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+            font-size: 20px;
+        }
+        
+        .container {
+            width: 100%;
+            height: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 150, 0.2);
+            padding: 10px 20px 15px 20px;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .quest-header {
+            text-align: center;
+            margin-bottom: 5px;
+            padding-bottom: 3px;
+            border-bottom: 3px dashed var(--primary);
+            position: relative;
+        }
+        
+        .quest-header h1 {
+            font-family: 'Comic Neue', cursive;
+            color: var(--secondary);
+            text-align: center;
+            margin: 0 0 2px 0;
+            font-size: 1.8rem;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+            letter-spacing: -0.5px;
+        }
+        
+        .quest-header p {
+            display: none;
+        }
+        
+        .scene-container {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 5px 10px 10px 10px;
+            position: relative;
+            font-size: 1.1rem;
+        }
+        
+        .scene {
+            display: none;
+            animation: fadeInUp 0.8s ease;
+            min-height: 100%;
+        }
+        
+        .active-scene {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin: 10px 0 8px;
+            font-size: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin: 15px 0 10px;
+            font-size: 1.7rem;
+            font-weight: 700;
+        }
+        
+        /* === РАЗМЕР ФОТОГРАФИЙ ПЕРСОНАЖЕЙ === */
+        /* Измените значения width и height ниже, чтобы увеличить или уменьшить фото */
+        .character-icon {
+            width: 200px;        /* ← увеличьте это значение для больших фото */
+            height: 200px;       /* ← увеличьте это значение для больших фото */
+            border-radius: 50%;
+            margin-right: 30px;   /* отступ от текста */
+            border: 6px solid;
+            flex-shrink: 0;
+            overflow: hidden;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.4), 0 0 0 3px rgba(255,255,255,0.8) inset;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background-color: white;
+        }
+        
+        .character-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .character-icon:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 30px -5px rgba(0,0,0,0.5), 0 0 0 4px rgba(255,255,255,0.9) inset;
+        }
+        
+        .character-king .character-icon {
+            border-color: var(--character-king);
+        }
+        
+        .character-princess .character-icon {
+            border-color: var(--character-princess);
+        }
+        
+        .character {
+            display: flex;
+            align-items: flex-start;
+            margin: 20px 0;
+            padding: 18px;
+            background: linear-gradient(to right, #f0f8ff, #e6f0ff);
+            border-radius: 30px;
+            border-left: 8px solid var(--primary);
+            box-shadow: 0 8px 20px rgba(0, 0, 150, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .character:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+        
+        .character-dialog {
+            flex: 1;
+            padding: 18px;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-size: 1.2rem;
+            border: 1px solid rgba(67, 97, 238, 0.2);
+        }
+        
+        .character-name {
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(145deg, #f0f0f0, #ffffff);
+            padding: 5px 15px;
+            border-radius: 40px;
+            display: inline-block;
+            border: 2px solid var(--primary);
+            box-shadow: 0 3px 0 var(--primary);
+        }
+        
+        .math-example {
+            background-color: var(--math-bg);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border: 3px solid var(--primary);
+            font-family: 'Courier New', monospace;
+            position: relative;
+            overflow: hidden;
+            font-size: 1.2rem;
+        }
+        
+        .math-example:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--success));
+        }
+        
+        .task {
+            background: linear-gradient(to bottom right, #fff9e6, #fff0cc);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 3px solid var(--warning);
+            position: relative;
+            font-size: 1.2rem;
+        }
+        
+        .task:before {
+            content: "✎";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: var(--warning);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .task-title {
+            color: #d35400;
+            font-weight: 800;
+            margin-bottom: 15px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            padding: 15px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 10px 8px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.4);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.6);
+            background: linear-gradient(to right, var(--secondary), var(--primary));
+        }
+        
+        .btn-next {
+            background: linear-gradient(to right, #2ecc71, #27ae60);
+            box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+        }
+        
+        .btn-next:hover {
+            background: linear-gradient(to right, #27ae60, #2ecc71);
+            box-shadow: 0 8px 20px rgba(46, 204, 113, 0.6);
+        }
+        
+        .btn-prev {
+            background: linear-gradient(to right, #e74c3c, #c0392b);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+        }
+        
+        .btn-prev:hover {
+            background: linear-gradient(to right, #c0392b, #e74c3c);
+            box-shadow: 0 8px 20px rgba(231, 76, 60, 0.6);
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px dashed #ddd;
+        }
+        
+        .algorithm-box {
+            background: linear-gradient(to bottom, #d5f4e6, #b7efd1);
+            padding: 25px;
+            border-radius: 20px;
+            margin: 25px 0;
+            border: 3px solid #2ecc71;
+            position: relative;
+            font-size: 1.2rem;
+        }
+        
+        .algorithm-box:before {
+            content: "📘";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background-color: #2ecc71;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+        
+        .algorithm-step {
+            margin: 12px 0;
+            padding-left: 40px;
+            position: relative;
+            font-size: 1.2rem;
+        }
+        
+        .algorithm-step:before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .algorithm-step:nth-child(1):before { content: "1"; }
+        .algorithm-step:nth-child(2):before { content: "2"; }
+        .algorithm-step:nth-child(3):before { content: "3"; }
+        .algorithm-step:nth-child(4):before { content: "4"; }
+        .algorithm-step:nth-child(5):before { content: "5"; }
+        .algorithm-step:nth-child(6):before { content: "6"; }
+        .algorithm-step:nth-child(7):before { content: "7"; }
+        
+        .input-answer {
+            padding: 12px 15px;
+            border: 3px solid var(--primary);
+            border-radius: 10px;
+            width: 140px;
+            margin: 0 10px;
+            font-size: 1.4rem;
+            text-align: center;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .input-answer:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(247, 37, 133, 0.2);
+        }
+        
+        .feedback {
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 10px;
+            display: none;
+            font-size: 1.3rem;
+            font-weight: 600;
+            border-left: 6px solid;
+        }
+        
+        .correct {
+            background-color: rgba(76, 201, 240, 0.2);
+            color: #155724;
+            border-left-color: #2ecc71;
+        }
+        
+        .incorrect {
+            background-color: rgba(249, 199, 79, 0.2);
+            color: #721c24;
+            border-left-color: #e74c3c;
+        }
+        
+        .progress-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            background-color: rgba(255, 255, 255, 0.7);
+            padding: 6px 12px;
+            border-radius: 40px;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            font-size: 1.2rem;
+        }
+        
+        .progress-bar {
+            flex-grow: 1;
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 12px;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--success), var(--primary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .scene-counter {
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 1.3rem;
+            white-space: nowrap;
+        }
+        
+        .score-display {
+            background-color: var(--warning);
+            color: var(--dark);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-weight: 800;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .image-frame {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            padding: 15px;
+            border-radius: 30px;
+            box-shadow: 0 20px 30px -10px rgba(0, 0, 0, 0.3), 
+                        0 0 0 5px #fff, 
+                        0 0 0 8px var(--primary);
+            margin: 15px auto 20px auto;
+            max-width: 90%;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .image-frame:hover {
+            transform: scale(1.02);
+            box-shadow: 0 25px 35px -8px rgba(0, 0, 0, 0.4), 
+                        0 0 0 5px #fff, 
+                        0 0 0 8px var(--accent);
+        }
+        
+        .image-frame img {
+            width: 100%;
+            max-height: 220px;
+            object-fit: contain;
+            border-radius: 20px;
+            display: block;
+            background-color: white;
+        }
+        
+        .image-caption {
+            text-align: center;
+            margin-top: 10px;
+            font-weight: 700;
+            color: var(--secondary);
+            background-color: rgba(255,255,255,0.7);
+            padding: 5px 15px;
+            border-radius: 40px;
+            display: inline-block;
+            position: relative;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.2rem;
+            border: 2px solid var(--primary);
+            backdrop-filter: blur(2px);
+        }
+        
+        .success-message {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(to bottom right, #d4edda, #c3e6cb);
+            border-radius: 20px;
+            margin: 30px 0;
+            display: none;
+            border: 5px solid #2ecc71;
+            animation: pulse 2s infinite;
+            font-size: 1.3rem;
+        }
+        
+        .treasure-container {
+            width: 200px;
+            height: 200px;
+            margin: 30px auto;
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.5);
+            border: 8px solid #ffaa00;
+        }
+        
+        .final-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .result-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        .result-card h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .result-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+        }
+        
+        .reflection-box {
+            background-color: rgba(248, 249, 250, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 25px 0;
+            border-left: 8px solid var(--accent);
+            font-size: 1.2rem;
+        }
+        
+        .conclusion {
+            background: linear-gradient(to right, #4361ee, #3a0ca3);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            font-size: 1.3rem;
+        }
+        
+        .conclusion h3 {
+            color: white;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .conclusion p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+            margin-right: 8px;
+        }
+        
+        .scene-container::-webkit-scrollbar {
+            width: 12px;
+        }
+        
+        .scene-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        
+        .scene-container::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        
+        .scene-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+        
+        /* Адаптация для мобильных устройств - уменьшаем фото при необходимости */
+        @media (max-width: 1200px) {
+            .container {
+                padding: 8px 15px;
+            }
+            
+            .quest-header h1 {
+                font-size: 1.6rem;
+            }
+            
+            .character-icon {
+                width: 160px;    /* чуть меньше на средних экранах */
+                height: 160px;
+            }
+        }
+        
+        @media (max-height: 800px) {
+            .character-icon {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .quest-header h1 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 1.7rem;
+            }
+            
+            .btn {
+                padding: 10px 20px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="quest-header">
+            <h1><i class="fas fa-calculator"></i> Тайна умножения</h1>
+        </div>
+        
+        <div class="progress-container">
+            <div class="scene-counter" id="scene-counter">Этап 1 из 8</div>
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            <div class="score-display">
+                <i class="fas fa-star"></i> Очки: <span id="current-score">0</span>
+            </div>
+        </div>
+        
+        <div class="scene-container">
+            <!-- Сцена 1: Введение -->
+            <div class="scene active-scene" id="scene1">
+                <h2><i class="fas fa-door-open"></i> Введение в квест</h2>
+                <p>Добро пожаловать в королевство Математики! Сегодня тебе предстоит важная миссия - помочь жителям королевства освоить алгоритм письменного умножения на однозначное число.</p>
+                
+                <div class="image-frame">
+                    <img src="квест1.jpg" alt="Королевство математики">
+                    <div class="image-caption">
+                        <i class="fas fa-crown" style="color: #ffd700;"></i> Королевство Математики <i class="fas fa-crown" style="color: #ffd700;"></i>
+                    </div>
+                </div>
+                
+                <div class="character character-king">
+                    <div class="character-icon">
+                        <img src="король.png" alt="Король Алгоритм">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-king"></i> Король Алгоритм</div>
+                        <p>Приветствую, юный математик! В нашем королевстве случилась беда - злой волшебник Запутало украл все знания об умножении трехзначных чисел. Теперь наши жители не могут правильно посчитать, сколько им нужно товаров для магазина, сколько мест в автобусах для экскурсий и другие важные вещи.</p>
+                        <p>Ты должен пройти 8 испытаний, чтобы вернуть знания об умножении в наше королевство. Готов ли ты помочь нам?</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-bullseye"></i> Твоя миссия:</div>
+                    <p>Пройди все этапы, изучи алгоритм письменного умножения на однозначное число и помоги жителям королевства решить их задачи. В конце тебя ждет награда!</p>
+                </div>
+                
+                <div class="navigation">
+                    <div></div>
+                    <button class="btn btn-next" onclick="nextScene()">
+                        <i class="fas fa-play"></i> Начать квест!
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 2: Актуализация знаний -->
+            <div class="scene" id="scene2">
+                <h2><i class="fas fa-brain"></i> Испытание 1: Таблица умножения</h2>
+                
+                <div class="character character-princess">
+                    <div class="character-icon">
+                        <img src="королева.png" alt="Принцесса Таблица">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-queen"></i> Принцесса Таблица</div>
+                        <p>Прежде чем изучать сложное умножение, давай проверим твои базовые знания! Злой волшебник пытался запутать даже простую таблицу умножения. Помоги мне восстановить ее!</p>
+                        <p>Реши эти примеры из таблицы умножения:</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-check-circle"></i> Проверка таблицы умножения:</div>
+                    <p>Реши примеры и введи ответы:</p>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-1 icon"></i> 7 × 8 = <input type="number" class="input-answer" id="q1"></p>
+                        <p><i class="fas fa-2 icon"></i> 9 × 6 = <input type="number" class="input-answer" id="q2"></p>
+                        <p><i class="fas fa-3 icon"></i> 8 × 4 = <input type="number" class="input-answer" id="q3"></p>
+                        <p><i class="fas fa-4 icon"></i> 5 × 9 = <input type="number" class="input-answer" id="q4"></p>
+                        <p><i class="fas fa-5 icon"></i> 6 × 7 = <input type="number" class="input-answer" id="q5"></p>
+                    </div>
+                    
+                    <button class="btn" onclick="checkMultiplicationTable()">
+                        <i class="fas fa-check"></i> Проверить ответы
+                    </button>
+                    
+                    <div class="feedback" id="table-feedback"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()" id="next-scene2" disabled>
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 3: Изучение алгоритма -->
+            <div class="scene" id="scene3">
+                <h2><i class="fas fa-graduation-cap"></i> Испытание 2: Знакомство с алгоритмом</h2>
+                
+                <div class="character character-king">
+                    <div class="character-icon">
+                        <img src="король.png" alt="Король Алгоритм">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-king"></i> Король Алгоритм</div>
+                        <p>Отлично! Ты хорошо знаешь таблицу умножения. Теперь я научу тебя самому главному - алгоритму письменного умножения трехзначного числа на однозначное с переходом через разряд.</p>
+                        <p>Это понадобится нам, чтобы помочь нашим торговцам правильно считать товары в магазинах.</p>
+                    </div>
+                </div>
+                
+                <div class="algorithm-box">
+                    <h3><i class="fas fa-list-ol"></i> Алгоритм письменного умножения на однозначное число:</h3>
+                    
+                    <div class="algorithm-step">Записываем числа в столбик: трехзначное число сверху, однозначное - под ним, выровненное по правому краю.</div>
+                    <div class="algorithm-step">Умножаем, начиная с единиц: умножаем единицы верхнего числа на нижнее число.</div>
+                    <div class="algorithm-step">Если получается двузначное число, единицы пишем под единицами, а десятки запоминаем (добавим к десяткам).</div>
+                    <div class="algorithm-step">Умножаем десятки: умножаем десятки верхнего числа на нижнее число и прибавляем десятки из предыдущего шага.</div>
+                    <div class="algorithm-step">Если снова получается двузначное число, единицы пишем под десятками, а десятки запоминаем (добавим к сотням).</div>
+                    <div class="algorithm-step">Умножаем сотни: умножаем сотни верхнего числа на нижнее число и прибавляем десятки из предыдущего шага.</div>
+                    <div class="algorithm-step">Записываем результат под чертой.</div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-example"></i> Пример: 325 × 3</div>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-pen icon"></i> Пишем в столбик:</p>
+                        <pre style="font-size: 1.5rem; background: white; padding: 15px; border-radius: 10px;">
+    325
+  ×   3
+--------
+    </pre>
+                        <p><i class="fas fa-1 icon"></i> Умножаем единицы: 5 × 3 = 15. Пишем 5 под единицами, 1 десяток запоминаем.</p>
+                        <p><i class="fas fa-2 icon"></i> Умножаем десятки: 2 × 3 = 6, плюс 1 (который запоминали) = 7. Пишем 7 под десятками.</p>
+                        <p><i class="fas fa-3 icon"></i> Умножаем сотни: 3 × 3 = 9. Пишем 9 под сотнями.</p>
+                        <p><i class="fas fa-check icon"></i> Ответ: 975.</p>
+                        <pre style="font-size: 1.5rem; background: white; padding: 15px; border-radius: 10px;">
+    325
+  ×   3
+--------
+    975
+    </pre>
+                    </div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()">
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 4: Первичное закрепление -->
+            <div class="scene" id="scene4">
+                <h2><i class="fas fa-hammer"></i> Испытание 3: Практика умножения</h2>
+                
+                <div class="character character-princess">
+                    <div class="character-icon">
+                        <img src="королева.png" alt="Принцесса Таблица">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-queen"></i> Принцесса Таблица</div>
+                        <p>Теперь попробуй сам! Нашим торговцам нужно посчитать, сколько яблок они заказали. Помоги им, решив примеры по алгоритму.</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-pen-nib"></i> Реши примеры с объяснением:</div>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-apple-alt icon"></i> 1) 446 × 2 = <input type="number" class="input-answer" id="ex1"></p>
+                        <p><i class="fas fa-lemon icon"></i> 2) 283 × 3 = <input type="number" class="input-answer" id="ex2"></p>
+                        <p><i class="fas fa-carrot icon"></i> 3) 151 × 7 = <input type="number" class="input-answer" id="ex3"></p>
+                    </div>
+                    
+                    <button class="btn" onclick="checkExamples()">
+                        <i class="fas fa-check"></i> Проверить примеры
+                    </button>
+                    
+                    <div class="feedback" id="examples-feedback"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()" id="next-scene4" disabled>
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 5: Решение задачи про автобусы -->
+            <div class="scene" id="scene5">
+                <h2><i class="fas fa-bus"></i> Испытание 4: Задача про экскурсию</h2>
+                
+                <div class="character character-king">
+                    <div class="character-icon">
+                        <img src="король.png" alt="Король Алгоритм">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-king"></i> Король Алгоритм</div>
+                        <p>Отлично справляешься! Теперь более сложное задание. В нашем королевстве организовали экскурсию для школьников, но никто не может правильно рассчитать, сколько человек поедет в каждом автобусе. Помоги нам!</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-question-circle"></i> Задача:</div>
+                    <p>На экскурсию поехали 100 школьников. В большой автобус сели 40 школьников, а остальные — поровну в 3 маленьких автобуса. Сколько школьников было в каждом маленьком автобусе?</p>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-1 icon"></i> Сколько школьников село в маленькие автобусы?</p>
+                        <p>100 - 40 = <input type="number" class="input-answer" id="step1"></p>
+                        
+                        <p><i class="fas fa-2 icon"></i> Сколько школьников было в каждом маленьком автобусе?</p>
+                        <p>60 ÷ 3 = <input type="number" class="input-answer" id="step2"></p>
+                        
+                        <p><i class="fas fa-flag-checkered icon"></i> Ответ: <input type="number" class="input-answer" id="answer-task"> школьников в каждом маленьком автобусе.</p>
+                    </div>
+                    
+                    <button class="btn" onclick="checkBusTask()">
+                        <i class="fas fa-check"></i> Проверить решение
+                    </button>
+                    
+                    <div class="feedback" id="bus-feedback"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()" id="next-scene5" disabled>
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 6: Самостоятельная работа -->
+            <div class="scene" id="scene6">
+                <h2><i class="fas fa-user-check"></i> Испытание 5: Самостоятельная работа</h2>
+                
+                <div class="character character-princess">
+                    <div class="character-icon">
+                        <img src="королева.png" alt="Принцесса Таблица">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-queen"></i> Принцесса Таблица</div>
+                        <p>Теперь самое время проверить, насколько хорошо ты усвоил алгоритм умножения. Реши эти примеры самостоятельно. У тебя есть 5 минут!</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-clock"></i> Самостоятельная работа:</div>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-1 icon"></i> 225 × 3 = <input type="number" class="input-answer" id="sw1"></p>
+                        <p><i class="fas fa-2 icon"></i> 127 × 2 = <input type="number" class="input-answer" id="sw2"></p>
+                        <p><i class="fas fa-3 icon"></i> 335 × 2 = <input type="number" class="input-answer" id="sw3"></p>
+                        <p><i class="fas fa-4 icon"></i> 164 × 3 = <input type="number" class="input-answer" id="sw4"></p>
+                        <p><i class="fas fa-5 icon"></i> 213 × 4 = <input type="number" class="input-answer" id="sw5"></p>
+                    </div>
+                    
+                    <button class="btn" onclick="checkIndependentWork()">
+                        <i class="fas fa-check"></i> Проверить работу
+                    </button>
+                    
+                    <div class="feedback" id="independent-feedback"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()" id="next-scene6" disabled>
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 7: Творческое задание -->
+            <div class="scene" id="scene7">
+                <h2><i class="fas fa-palette"></i> Испытание 6: Творческое задание</h2>
+                
+                <div class="character character-king">
+                    <div class="character-icon">
+                        <img src="король.png" alt="Король Алгоритм">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-king"></i> Король Алгоритм</div>
+                        <p>Ты почти вернул все знания об умножении в наше королевство! Осталось последнее задание - придумай свои примеры на умножение для жителей королевства, чтобы они могли тренироваться.</p>
+                        <p>Придумай 3 примера умножения трехзначного числа на однозначное (с переходом через разряд).</p>
+                    </div>
+                </div>
+                
+                <div class="task">
+                    <div class="task-title"><i class="fas fa-lightbulb"></i> Придумай примеры:</div>
+                    
+                    <div class="math-example">
+                        <p><i class="fas fa-magic icon"></i> Пример 1: <input type="text" class="input-answer" id="creative1" placeholder="Например, 256 × 4" style="width: 250px;"></p>
+                        <p><i class="fas fa-wand-magic-sparkles icon"></i> Пример 2: <input type="text" class="input-answer" id="creative2" placeholder="Например, 189 × 5" style="width: 250px;"></p>
+                        <p><i class="fas fa-hat-wizard icon"></i> Пример 3: <input type="text" class="input-answer" id="creative3" placeholder="Например, 347 × 3" style="width: 250px;"></p>
+                    </div>
+                    
+                    <button class="btn" onclick="checkCreativeTask()">
+                        <i class="fas fa-check"></i> Готово!
+                    </button>
+                    
+                    <div class="feedback" id="creative-feedback"></div>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn btn-next" onclick="nextScene()" id="next-scene7" disabled>
+                        <i class="fas fa-arrow-right"></i> Продолжить
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Сцена 8: Заключение и награда -->
+            <div class="scene" id="scene8">
+                <h2><i class="fas fa-trophy"></i> Миссия выполнена!</h2>
+                
+                <div class="character character-princess">
+                    <div class="character-icon">
+                        <img src="королева.png" alt="Принцесса Таблица">
+                    </div>
+                    <div class="character-dialog">
+                        <div class="character-name"><i class="fas fa-queen"></i> Принцесса Таблица</div>
+                        <p>Поздравляю! Ты успешно прошел все испытания и вернул знания об умножении в наше королевство! Теперь наши жители снова смогут правильно считать и решать задачи.</p>
+                    </div>
+                </div>
+                
+                <div class="success-message" id="success-message">
+                    <h3><i class="fas fa-medal"></i> Поздравляем с завершением квеста!</h3>
+                    <p>Ты освоил алгоритм письменного умножения на однозначное число!</p>
+                    
+                    <div class="treasure-container">
+                        <i class="fas fa-trophy" style="color: #ffffff; font-size: 6rem;"></i>
+                    </div>
+                    
+                    <div class="final-results">
+                        <div class="result-card">
+                            <h4><i class="fas fa-star"></i> Набрано очков</h4>
+                            <div class="result-value" id="final-score">0</div>
+                        </div>
+                        <div class="result-card">
+                            <h4><i class="fas fa-graduation-cap"></i> Оценка</h4>
+                            <div class="result-value" id="final-grade">2</div>
+                        </div>
+                        <div class="result-card">
+                            <h4><i class="fas fa-check-circle"></i> Пройдено испытаний</h4>
+                            <div class="result-value">8/8</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="reflection-box">
+                    <h3><i class="fas fa-brain"></i> Рефлексия:</h3>
+                    <p><i class="fas fa-question icon"></i> Что нового ты узнал сегодня?</p>
+                    <p><i class="fas fa-heart icon"></i> Какой этап был самым интересным?</p>
+                    <p><i class="fas fa-lightbulb icon"></i> Где в жизни может пригодиться умножение трехзначных чисел?</p>
+                </div>
+                
+                <div class="algorithm-box">
+                    <h3><i class="fas fa-key"></i> Помни алгоритм умножения:</h3>
+                    <div class="algorithm-step">Записывай числа в столбик</div>
+                    <div class="algorithm-step">Умножай, начиная с единиц</div>
+                    <div class="algorithm-step">Не забывай запоминать десятки при переходе через разряд</div>
+                    <div class="algorithm-step">Последовательно умножай десятки и сотни</div>
+                    <div class="algorithm-step">Всегда проверяй ответ</div>
+                </div>
+                
+                <div class="conclusion">
+                    <h3><i class="fas fa-flag-checkered"></i> Заключение квеста</h3>
+                    <p>Ты успешно завершил учебный квест по математике! Теперь ты не только знаешь алгоритм письменного умножения на однозначное число, но и понимаешь, как применять его в реальных ситуациях.</p>
+                    <p>Помни, что математика — это не просто цифры, а мощный инструмент для решения повседневных задач. Умножение помогает нам считать деньги, измерять площади, планировать покупки и многое другое.</p>
+                    <p>Продолжай практиковаться, и ты станешь настоящим мастером математики! Королевство Математики всегда будет радо твоей помощи!</p>
+                </div>
+                
+                <div class="navigation">
+                    <button class="btn btn-prev" onclick="prevScene()">
+                        <i class="fas fa-arrow-left"></i> Назад
+                    </button>
+                    <button class="btn" onclick="location.reload()">
+                        <i class="fas fa-redo"></i> Начать заново
+                    </button>
+                    <button class="btn btn-next" onclick="shareResults()">
+                        <i class="fas fa-share"></i> Поделиться результатом
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentScene = 1;
+        const totalScenes = 8;
+        let score = 0;
+        
+        function updateProgress() {
+            const progress = (currentScene / totalScenes) * 100;
+            document.getElementById('progress').style.width = `${progress}%`;
+            document.getElementById('scene-counter').textContent = `Этап ${currentScene} из ${totalScenes}`;
+            document.getElementById('current-score').textContent = score;
+        }
+        
+        function nextScene() {
+            if (currentScene < totalScenes) {
+                document.getElementById(`scene${currentScene}`).classList.remove('active-scene');
+                currentScene++;
+                document.getElementById(`scene${currentScene}`).classList.add('active-scene');
+                updateProgress();
+                
+                if (currentScene === totalScenes) {
+                    showFinalResults();
+                }
+            }
+        }
+        
+        function prevScene() {
+            if (currentScene > 1) {
+                document.getElementById(`scene${currentScene}`).classList.remove('active-scene');
+                currentScene--;
+                document.getElementById(`scene${currentScene}`).classList.add('active-scene');
+                updateProgress();
+            }
+        }
+        
+        function checkMultiplicationTable() {
+            const answers = { q1: 56, q2: 54, q3: 32, q4: 45, q5: 42 };
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const userAnswer = parseInt(document.getElementById(`q${i}`).value);
+                if (userAnswer === answers[`q${i}`]) {
+                    correct++;
+                    document.getElementById(`q${i}`).style.borderColor = "#2ecc71";
+                    document.getElementById(`q${i}`).style.backgroundColor = "#e8f8ef";
+                } else {
+                    document.getElementById(`q${i}`).style.borderColor = "#e74c3c";
+                    document.getElementById(`q${i}`).style.backgroundColor = "#fdeaea";
+                }
+            }
+            let feedbackText = correct === 5 
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Отлично! Все ответы верные! Ты хорошо знаешь таблицу умножения. +5 баллов</div>`
+                : `<div class="incorrect"><i class="fas fa-exclamation-circle"></i> Правильно решено ${correct} из 5 примеров. Попробуй еще раз повторить таблицу умножения. +${correct} баллов</div>`;
+            score += correct;
+            document.getElementById('next-scene2').disabled = false;
+            document.getElementById('table-feedback').innerHTML = feedbackText;
+            document.getElementById('table-feedback').style.display = 'block';
+        }
+        
+        function checkExamples() {
+            const answers = { ex1: 892, ex2: 849, ex3: 1057 };
+            let correct = 0;
+            for (let i = 1; i <= 3; i++) {
+                const userAnswer = parseInt(document.getElementById(`ex${i}`).value);
+                if (userAnswer === answers[`ex${i}`]) {
+                    correct++;
+                    document.getElementById(`ex${i}`).style.borderColor = "#2ecc71";
+                    document.getElementById(`ex${i}`).style.backgroundColor = "#e8f8ef";
+                } else {
+                    document.getElementById(`ex${i}`).style.borderColor = "#e74c3c";
+                    document.getElementById(`ex${i}`).style.backgroundColor = "#fdeaea";
+                }
+            }
+            let feedbackText = correct === 3
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Великолепно! Все примеры решены правильно! +3 балла</div>`
+                : `<div class="incorrect"><i class="fas fa-exclamation-circle"></i> Правильно решено ${correct} из 3 примеров. Проверь вычисления. +${correct} баллов</div>`;
+            score += correct;
+            document.getElementById('next-scene4').disabled = false;
+            document.getElementById('examples-feedback').innerHTML = feedbackText;
+            document.getElementById('examples-feedback').style.display = 'block';
+        }
+        
+        function checkBusTask() {
+            const step1 = parseInt(document.getElementById('step1').value);
+            const step2 = parseInt(document.getElementById('step2').value);
+            const answer = parseInt(document.getElementById('answer-task').value);
+            let taskScore = 0;
+            if (step1 === 60) taskScore++;
+            if (step2 === 20) taskScore++;
+            if (answer === 20) taskScore++;
+            
+            [ 'step1', 'step2', 'answer-task' ].forEach((id, idx) => {
+                const el = document.getElementById(id);
+                if ((idx === 0 && step1 === 60) || (idx === 1 && step2 === 20) || (idx === 2 && answer === 20)) {
+                    el.style.borderColor = "#2ecc71"; el.style.backgroundColor = "#e8f8ef";
+                } else {
+                    el.style.borderColor = "#e74c3c"; el.style.backgroundColor = "#fdeaea";
+                }
+            });
+            
+            let feedbackText = taskScore === 3
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Отлично! Задача решена полностью правильно! +3 балла</div>`
+                : `<div class="incorrect"><i class="fas fa-exclamation-circle"></i> Правильно решено ${taskScore} из 3 шагов. Проверь решение. +${taskScore} баллов</div>`;
+            score += taskScore;
+            document.getElementById('next-scene5').disabled = false;
+            document.getElementById('bus-feedback').innerHTML = feedbackText;
+            document.getElementById('bus-feedback').style.display = 'block';
+        }
+        
+        function checkIndependentWork() {
+            const answers = { sw1: 675, sw2: 254, sw3: 670, sw4: 492, sw5: 852 };
+            let correct = 0;
+            for (let i = 1; i <= 5; i++) {
+                const userAnswer = parseInt(document.getElementById(`sw${i}`).value);
+                if (userAnswer === answers[`sw${i}`]) {
+                    correct++;
+                    document.getElementById(`sw${i}`).style.borderColor = "#2ecc71";
+                    document.getElementById(`sw${i}`).style.backgroundColor = "#e8f8ef";
+                } else {
+                    document.getElementById(`sw${i}`).style.borderColor = "#e74c3c";
+                    document.getElementById(`sw${i}`).style.backgroundColor = "#fdeaea";
+                }
+            }
+            let feedbackText = correct === 5
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Превосходно! Самостоятельная работа выполнена на отлично! +5 баллов</div>`
+                : correct >= 3
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Хорошо! Правильно решено ${correct} из 5 примеров. +${correct} баллов</div>`
+                : `<div class="incorrect"><i class="fas fa-exclamation-circle"></i> Правильно решено ${correct} из 5 примеров. Нужно еще потренироваться. +${correct} баллов</div>`;
+            score += correct;
+            document.getElementById('next-scene6').disabled = false;
+            document.getElementById('independent-feedback').innerHTML = feedbackText;
+            document.getElementById('independent-feedback').style.display = 'block';
+        }
+        
+        function checkCreativeTask() {
+            const examples = [
+                document.getElementById('creative1').value.trim(),
+                document.getElementById('creative2').value.trim(),
+                document.getElementById('creative3').value.trim()
+            ];
+            let creativeScore = 0;
+            examples.forEach((ex, idx) => {
+                const el = document.getElementById(`creative${idx+1}`);
+                if (ex && (ex.includes('×') || ex.includes('*'))) {
+                    creativeScore++;
+                    el.style.borderColor = "#2ecc71"; el.style.backgroundColor = "#e8f8ef";
+                } else {
+                    el.style.borderColor = "#e74c3c"; el.style.backgroundColor = "#fdeaea";
+                }
+            });
+            let feedbackText = creativeScore === 3
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Замечательно! Ты придумал отличные примеры для тренировки! +3 балла</div>`
+                : creativeScore > 0
+                ? `<div class="correct"><i class="fas fa-check-circle"></i> Хорошо! Ты придумал ${creativeScore} примера. +${creativeScore} баллов</div>`
+                : `<div class="incorrect"><i class="fas fa-exclamation-circle"></i> Примеры должны содержать знак умножения (× или *). Попробуй еще раз!</div>`;
+            score += creativeScore;
+            if (creativeScore > 0) document.getElementById('next-scene7').disabled = false;
+            document.getElementById('creative-feedback').innerHTML = feedbackText;
+            document.getElementById('creative-feedback').style.display = 'block';
+        }
+        
+        function showFinalResults() {
+            let grade = 2;
+            if (score >= 18) grade = 5;
+            else if (score >= 14) grade = 4;
+            else if (score >= 10) grade = 3;
+            document.getElementById('final-score').textContent = score;
+            document.getElementById('final-grade').textContent = grade;
+            document.getElementById('success-message').style.display = 'block';
+        }
+        
+        function shareResults() {
+            let grade = 2;
+            if (score >= 18) grade = 5;
+            else if (score >= 14) grade = 4;
+            else if (score >= 10) grade = 3;
+            const message = `Я завершил математический квест "Тайна умножения" с результатом ${score} баллов и оценкой ${grade}! Попробуй и ты: ${window.location.href}`;
+            if (navigator.share) {
+                navigator.share({ title: 'Математический квест', text: message, url: window.location.href });
+            } else {
+                navigator.clipboard.writeText(message).then(() => alert('Результат скопирован в буфер обмена! Поделись им с друзьями!'));
+            }
+        }
+        
+        updateProgress();
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextScene();
+            else if (e.key === 'ArrowLeft') prevScene();
+        });
+    </script>
+</body>
+</html>

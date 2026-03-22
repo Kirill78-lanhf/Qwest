@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Веб-квест: Храм забытых углов | Математика 3 класс</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #f0e7d6 0%, #e6d9c4 100%);
+            font-family: 'Quicksand', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Основной контейнер – светлый, контрастный */
+        .temple {
+            max-width: 1300px;
+            width: 100%;
+            background: #fffef7;
+            background-image: radial-gradient(circle at 10% 20%, rgba(160, 120, 80, 0.03) 2%, transparent 2.5%);
+            background-size: 28px 28px;
+            border-radius: 56px 56px 32px 32px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.15), inset 0 1px 4px rgba(255,250,220,0.8);
+            overflow: hidden;
+            border-top: 6px solid #d8b56e;
+            border-bottom: 8px solid #b28b4e;
+        }
+
+        /* Верхняя панель – тёплая, контрастная */
+        .temple-header {
+            background: linear-gradient(135deg, #8b5a2b 0%, #6b3e1a 100%);
+            padding: 12px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            border-bottom: 5px solid #f2c94c;
+            color: #fff3e0;
+        }
+        .temple-header h1 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            text-shadow: 2px 2px 0 #4a2a0e;
+            background: linear-gradient(135deg, #ffe2b5, #ffd58c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .score-area {
+            background: #2f241a;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.4rem;
+            color: #ffdf9c;
+            border: 2px solid #e6b422;
+            box-shadow: inset 0 0 0 1px #ffdfaa, 0 3px 0 #4a2c1a;
+        }
+
+        /* Прогресс */
+        .progress-strip {
+            background: #e9dfce;
+            padding: 8px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 2px solid #c8aa74;
+        }
+        .stage-name {
+            background: #c99e5c;
+            padding: 5px 20px;
+            border-radius: 30px;
+            font-weight: bold;
+            color: #fff3e0;
+        }
+        .progress-bar-bg {
+            flex: 1;
+            background: #cfc2ae;
+            border-radius: 30px;
+            height: 18px;
+            overflow: hidden;
+            box-shadow: inset 0 1px 4px #8b6e48;
+        }
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #e6aa42, #f5cd7a);
+            border-radius: 30px;
+            transition: width 0.4s;
+        }
+
+        /* Основной скроллящийся блок */
+        .chamber {
+            padding: 30px 35px;
+            max-height: 70vh;
+            overflow-y: auto;
+            scrollbar-width: thin;
+        }
+        .scene {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+        .scene.active {
+            display: block;
+        }
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: #7a4a1a;
+            border-left: 10px solid #e6aa42;
+            padding-left: 20px;
+            margin: 0 0 25px;
+            font-weight: 700;
+        }
+
+        /* Карточки персонажей (иконки) */
+        .oracle {
+            background: #fef7e8;
+            border-radius: 60px 20px 20px 60px;
+            padding: 15px 20px;
+            margin: 20px 0;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            flex-wrap: wrap;
+            border: 2px solid #ddb775;
+            box-shadow: 8px 8px 0 #e2c8a0;
+        }
+        .avatar-icon {
+            width: 85px;
+            height: 85px;
+            background: #f8edda;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #b57c3a;
+            border: 4px solid #e6b14c;
+        }
+        .oracle-text {
+            flex: 1;
+            background: #ffffff;
+            padding: 12px 20px;
+            border-radius: 35px;
+            font-size: 1.15rem;
+            box-shadow: inset 0 1px 3px #f5e5ce, 0 2px 6px rgba(0,0,0,0.05);
+            color: #2d2b26;
+        }
+        .oracle-name {
+            font-weight: 800;
+            color: #b96f2a;
+            margin-bottom: 6px;
+            font-size: 1.4rem;
+        }
+
+        .task-block {
+            background: #fffcf5;
+            border-radius: 48px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 2px solid #eed8b0;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+        }
+
+        .triangle-choice {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+        .choice-btn {
+            background: #f1e9da;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 0 #cfb284;
+            color: #4a321a;
+        }
+        .choice-btn.selected {
+            background: #d69d4a;
+            color: white;
+            box-shadow: inset 0 0 0 2px #ffe6b3;
+        }
+        .input-small {
+            background: #fcf6ea;
+            border: 2px solid #dcb472;
+            padding: 8px 12px;
+            font-size: 1.2rem;
+            width: 110px;
+            text-align: center;
+            border-radius: 40px;
+            color: #3e2a1a;
+            font-weight: bold;
+        }
+        .btn {
+            background: #c47e3a;
+            border: none;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.1s linear;
+            box-shadow: 0 5px 0 #7b4d24;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #7b4d24;
+        }
+        .btn-primary {
+            background: #2f6b47;
+            box-shadow: 0 5px 0 #1e4d34;
+        }
+        .feedback {
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 40px;
+            display: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+        }
+        .correct-fb { background: #e2f5e2; color: #2c6e2c; border-left: 8px solid #4caf50; }
+        .wrong-fb { background: #ffe6e6; color: #b33b2c; border-left: 8px solid #e67e22; }
+        .nav-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        .discuss-tag {
+            background: #e9e0d0;
+            display: inline-flex;
+            gap: 12px;
+            padding: 6px 20px;
+            border-radius: 40px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            color: #4a321a;
+        }
+        @media (max-width: 700px) {
+            .chamber { padding: 20px; }
+            h2 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="temple">
+    <div class="temple-header">
+        <h1><i class="fas fa-landmark"></i> Храм забытых углов</h1>
+        <div class="score-area"><i class="fas fa-crystal"></i> <span id="totalPoints">0</span></div>
+    </div>
+    <div class="progress-strip">
+        <span class="stage-name" id="stageLabel">Легенда</span>
+        <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+        <i class="fas fa-ankh"></i>
+    </div>
+    <div class="chamber" id="chamber">
+        <!-- СЦЕНА 0: ЛЕГЕНДА -->
+        <div class="scene active" id="scene0">
+            <h2><i class="fas fa-scroll"></i> Легенда о трёх лучах</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-frog"></i></div>
+                <div class="oracle-text">
+                    <div class="oracle-name">Хранительница Углов</div>
+                    <p>«Давным-давно мудрый зодчий построил храм, в котором каждый угол хранил особую силу: острый — вдохновение, прямой — равновесие, тупой — тайны. Но время стёрло знания, и кристалл, разделяющий треугольники, раскололся. Чтобы восстановить гармонию, ты и твой напарник должны пройти 6 испытаний и различить остроугольные, прямоугольные и тупоугольные треугольники.»</p>
+                </div>
+            </div>
+            <div class="task-block">
+                <p><i class="fas fa-handshake"></i> <strong>Работайте в паре!</strong> Обсуждайте каждый ответ, прежде чем нажать кнопку. Вместе вы быстрее вернёте свет в храм.</p>
+                <div class="discuss-tag"><i class="fas fa-comments"></i> Вместе — сила!</div>
+            </div>
+            <div class="nav-buttons"><div></div><button class="btn btn-primary" onclick="goToScene(1)"><i class="fas fa-door-open"></i> Войти в храм</button></div>
+        </div>
+
+        <!-- СЦЕНА 1: ПОВТОРЕНИЕ ВИДОВ -->
+        <div class="scene" id="scene1">
+            <h2><i class="fas fa-draw-polygon"></i> Зал трёх лучей</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-owl"></i></div>
+                <div class="oracle-text"><div class="oracle-name">Статуя Памяти</div><p>Вспомним: <br>• Остроугольный — все углы < 90°<br>• Прямоугольный — один угол = 90°<br>• Тупоугольный — один угол > 90°</p></div>
+            </div>
+            <div class="task-block">
+                <p><strong>Каким бывает треугольник с прямым углом?</strong> Обсудите с напарником, затем выберите.</p>
+                <div class="triangle-choice">
+                    <button class="choice-btn" data-angle="acute">Остроугольный</button>
+                    <button class="choice-btn" data-angle="right">Прямоугольный</button>
+                    <button class="choice-btn" data-angle="obtuse">Тупоугольный</button>
+                </div>
+                <button class="btn" id="checkTypeBtn"><i class="fas fa-check"></i> Проверить</button>
+                <div id="typeFeedback" class="feedback"></div>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(0)">← Назад</button><button class="btn btn-primary" id="next1Btn" disabled onclick="goToScene(2)">Далее →</button></div>
+        </div>
+
+        <!-- СЦЕНА 2: РАСПОЗНАВАНИЕ ПО РИСУНКАМ -->
+        <div class="scene" id="scene2">
+            <h2><i class="fas fa-eye"></i> Зал теней</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-mask"></i></div>
+                <div class="oracle-text"><div class="oracle-name">Страж Теней</div>«Ниже три треугольника. Какой из них остроугольный? Обсудите с другом и выберите номер.»</div>
+            </div>
+            <div class="task-block">
+                <div style="display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin-bottom: 20px;">
+                    <div style="text-align:center"><canvas id="triCanvas1" width="120" height="120" style="background:#fff4e6; border-radius: 20px;"></canvas><div>Треугольник 1</div></div>
+                    <div style="text-align:center"><canvas id="triCanvas2" width="120" height="120" style="background:#fff4e6; border-radius: 20px;"></canvas><div>Треугольник 2</div></div>
+                    <div style="text-align:center"><canvas id="triCanvas3" width="120" height="120" style="background:#fff4e6; border-radius: 20px;"></canvas><div>Треугольник 3</div></div>
+                </div>
+                <p>Номер остроугольного: <input type="number" class="input-small" id="acuteTri" min="1" max="3"></p>
+                <button class="btn" onclick="checkAcuteDrawing()"><i class="fas fa-check"></i> Проверить</button>
+                <div id="acuteDrawingFeedback" class="feedback"></div>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(1)">← Назад</button><button class="btn btn-primary" id="next2Btn" disabled onclick="goToScene(3)">Далее →</button></div>
+        </div>
+
+        <!-- СЦЕНА 3: ЗАДАЧИ (ТКАНЬ) ДВУМЯ СПОСОБАМИ -->
+        <div class="scene" id="scene3">
+            <h2><i class="fas fa-tshirt"></i> Кладовая решений</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-clipboard-list"></i></div>
+                <div class="oracle-text"><div class="oracle-name">Писец</div>«Решите две задачи в паре. Внимание: условия похожи, но ответы разные!»</div>
+            </div>
+            <div class="task-block">
+                <p><strong>Задача А:</strong> В первом куске 24 м ткани, во втором — на 8 м меньше. Из второго куска сшили платья, расходуя по 4 м на каждое. Сколько платьев сшили?<br>Ответ: <input type="number" class="input-small" id="taskA"></p>
+                <p><strong>Задача Б:</strong> В первом куске 24 м, во втором — на 8 м меньше. Из всей ткани сшили платья, расходуя по 4 м на каждое. Сколько платьев сшили?<br>Ответ: <input type="number" class="input-small" id="taskB"></p>
+                <button class="btn" onclick="checkTasks()"><i class="fas fa-check-double"></i> Проверить</button>
+                <div id="taskFeedback" class="feedback"></div>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(2)">← Назад</button><button class="btn btn-primary" id="next3Btn" disabled onclick="goToScene(4)">Далее →</button></div>
+        </div>
+
+        <!-- СЦЕНА 4: КЛАССИФИКАЦИЯ ПО УГЛАМ -->
+        <div class="scene" id="scene4">
+            <h2><i class="fas fa-chart-simple"></i> Сокровищница углов</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-gem"></i></div>
+                <div class="oracle-text"><div class="oracle-name">Голос Кристалла</div>«Пять треугольников с заданными углами. Распределите их по видам. Запишите номера через запятую.»</div>
+            </div>
+            <div class="task-block">
+                <p>1) 50°, 60°, 70°<br>2) 90°, 45°, 45°<br>3) 120°, 30°, 30°<br>4) 80°, 70°, 30°<br>5) 100°, 40°, 40°</p>
+                <p>Остроугольные (номера): <input type="text" class="input-small" id="acuteList" style="width:160px" placeholder="1,4"></p>
+                <p>Прямоугольные: <input type="text" class="input-small" id="rightList" style="width:160px"></p>
+                <p>Тупоугольные: <input type="text" class="input-small" id="obtuseList" style="width:160px"></p>
+                <button class="btn" onclick="checkClassification()"><i class="fas fa-check"></i> Проверить</button>
+                <div id="classFeedback" class="feedback"></div>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(3)">← Назад</button><button class="btn btn-primary" id="next4Btn" disabled onclick="goToScene(5)">Далее →</button></div>
+        </div>
+
+        <!-- СЦЕНА 5: ПРОВЕРКА ДЕЛЕНИЯ УМНОЖЕНИЕМ -->
+        <div class="scene" id="scene5">
+            <h2><i class="fas fa-calculator"></i> Комната вычислений</h2>
+            <div class="oracle">
+                <div class="avatar-icon"><i class="fas fa-tablet-alt"></i></div>
+                <div class="oracle-text"><div class="oracle-name">Хранитель чисел</div>«Выполните проверку деления умножением. Введите результат проверки (произведение).»</div>
+            </div>
+            <div class="task-block">
+                <p>864 : 4 = 216. Проверка: 216 × 4 = <input type="number" class="input-small" id="checkDiv1"></p>
+                <p>924 : 3 = 308. Проверка: 308 × 3 = <input type="number" class="input-small" id="checkDiv2"></p>
+                <p>175 : 5 = <input type="number" class="input-small" id="div175"> (вычислите частное)</p>
+                <button class="btn" onclick="checkDivision()"><i class="fas fa-check"></i> Проверить</button>
+                <div id="divFeedback" class="feedback"></div>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(4)">← Назад</button><button class="btn btn-primary" id="next5Btn" disabled onclick="goToScene(6)">К финалу →</button></div>
+        </div>
+
+        <!-- СЦЕНА 6: ФИНАЛ -->
+        <div class="scene" id="scene6">
+            <div class="task-block" style="text-align: center; background: #fef5e6;">
+                <i class="fas fa-sun" style="font-size: 5rem; color: #e6aa42;"></i>
+                <h2 style="border: none;">Храм озарён!</h2>
+                <p>Ты и твой напарник вернули свет в храм. Теперь вы точно различаете остроугольные, прямоугольные и тупоугольные треугольники!</p>
+                <p>Итоговые очки: <strong id="finalScoreSpan">0</strong> / 30</p>
+                <p>Оценка: <strong id="finalGradeSpan">5</strong></p>
+                <button class="btn" onclick="location.reload()"><i class="fas fa-sync-alt"></i> Пройти заново</button>
+                <button class="btn btn-primary" onclick="shareResult()"><i class="fas fa-share-alt"></i> Поделиться</button>
+            </div>
+            <div class="nav-buttons"><button class="btn" onclick="goToScene(5)">← Назад</button><button class="btn" onclick="location.reload()">Начать сначала</button></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    let totalPoints = 0;
+    let currentScene = 0;
+    const maxPoints = 30;
+    let stageUnlocked = [true, false, false, false, false, false, false];
+
+    function updateUI() {
+        document.getElementById('totalPoints').innerText = totalPoints;
+        let percent = (totalPoints / maxPoints) * 100;
+        if (percent > 100) percent = 100;
+        document.getElementById('progressFill').style.width = percent + '%';
+        const stageNames = ["Легенда","Зал трёх лучей","Зал теней","Кладовая решений","Сокровищница","Комната вычислений","Финал"];
+        const active = document.querySelector('.scene.active');
+        if (active) {
+            let idx = parseInt(active.id.slice(-1));
+            if (!isNaN(idx) && idx < stageNames.length) document.getElementById('stageLabel').innerHTML = stageNames[idx];
+        }
+        if (currentScene === 6) {
+            let grade = totalPoints >= 26 ? 5 : (totalPoints >= 20 ? 4 : (totalPoints >= 14 ? 3 : 2));
+            document.getElementById('finalScoreSpan').innerText = totalPoints;
+            document.getElementById('finalGradeSpan').innerText = grade;
+        }
+    }
+
+    function goToScene(num) {
+        if (num === 0) {
+            document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+            document.getElementById(`scene${num}`).classList.add('active');
+            currentScene = num;
+            updateUI();
+            return;
+        }
+        const isUnlocked = stageUnlocked[num] === true;
+        const isNext = (num === currentScene + 1);
+        if (!isUnlocked && !isNext) {
+            alert("Сначала выполните задание на текущем этапе!");
+            return;
+        }
+        document.querySelectorAll('.scene').forEach(s => s.classList.remove('active'));
+        document.getElementById(`scene${num}`).classList.add('active');
+        currentScene = num;
+        updateUI();
+    }
+
+    function addPoints(points, nextBtnId) {
+        totalPoints += points;
+        updateUI();
+        if (nextBtnId) {
+            let btn = document.getElementById(nextBtnId);
+            if (btn) btn.disabled = false;
+            stageUnlocked[currentScene+1] = true;
+        }
+    }
+
+    // Сцена 1: выбор прямоугольного
+    let selectedAngle = null;
+    document.querySelectorAll('#scene1 .choice-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            selectedAngle = this.getAttribute('data-angle');
+            document.querySelectorAll('#scene1 .choice-btn').forEach(b => b.classList.remove('selected'));
+            this.classList.add('selected');
+        });
+    });
+    window.checkType = function() {
+        let fb = document.getElementById('typeFeedback');
+        if (selectedAngle === 'right') {
+            fb.innerHTML = '<div class="correct-fb">Верно! Прямоугольный треугольник имеет прямой угол. +2 очка</div>';
+            fb.style.display = 'block';
+            addPoints(2, 'next1Btn');
+        } else {
+            fb.innerHTML = '<div class="wrong-fb">Неправильно. Обсудите с напарником: прямоугольный треугольник отличается прямым углом 90°.</div>';
+            fb.style.display = 'block';
+        }
+    };
+    document.getElementById('checkTypeBtn').onclick = checkType;
+
+    // Сцена 2: рисование треугольников (острый, прямой, тупой)
+    function drawTriangle(ctx, angleType, w=120, h=120) {
+        ctx.clearRect(0,0,w,h);
+        ctx.fillStyle = "#fff4e6";
+        ctx.fillRect(0,0,w,h);
+        ctx.beginPath();
+        if (angleType === 'acute') {
+            ctx.moveTo(60, 20);
+            ctx.lineTo(100, 90);
+            ctx.lineTo(20, 90);
+        } else if (angleType === 'right') {
+            ctx.moveTo(20, 90);
+            ctx.lineTo(100, 90);
+            ctx.lineTo(20, 30);
+        } else {
+            ctx.moveTo(20, 30);
+            ctx.lineTo(100, 90);
+            ctx.lineTo(20, 90);
+        }
+        ctx.closePath();
+        ctx.strokeStyle = "#b87734";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#f2deb0";
+        ctx.fill();
+    }
+    const ctx1 = document.getElementById('triCanvas1').getContext('2d');
+    const ctx2 = document.getElementById('triCanvas2').getContext('2d');
+    const ctx3 = document.getElementById('triCanvas3').getContext('2d');
+    drawTriangle(ctx1, 'acute', 120, 120);
+    drawTriangle(ctx2, 'right', 120, 120);
+    drawTriangle(ctx3, 'obtuse', 120, 120);
+
+    window.checkAcuteDrawing = function() {
+        let val = parseInt(document.getElementById('acuteTri').value);
+        let fb = document.getElementById('acuteDrawingFeedback');
+        if (val === 1) {
+            fb.innerHTML = '<div class="correct-fb">Превосходно! Первый треугольник остроугольный. +3 очка</div>';
+            fb.style.display = 'block';
+            addPoints(3, 'next2Btn');
+        } else {
+            fb.innerHTML = '<div class="wrong-fb">Неверно. Остроугольный треугольник – первый (все углы острые). Посоветуйтесь в паре.</div>';
+            fb.style.display = 'block';
+        }
+    };
+
+    // Сцена 3: задачи
+    window.checkTasks = function() {
+        let a = parseInt(document.getElementById('taskA').value);
+        let b = parseInt(document.getElementById('taskB').value);
+        let fb = document.getElementById('taskFeedback');
+        if (a === 4 && b === 10) {
+            fb.innerHTML = '<div class="correct-fb">Отлично! Задача А: 4 платья, задача Б: 10 платьев. +5 очков</div>';
+            fb.style.display = 'block';
+            addPoints(5, 'next3Btn');
+        } else {
+            fb.innerHTML = '<div class="wrong-fb">Ошибка. Решение: А) (24-8):4=4; Б) (24+16):4=10. Обсудите в паре!</div>';
+            fb.style.display = 'block';
+        }
+    };
+
+    // Сцена 4: классификация
+    window.checkClassification = function() {
+        let acute = document.getElementById('acuteList').value.split(',').map(s=>parseInt(s.trim())).filter(n=>!isNaN(n));
+        let right = document.getElementById('rightList').value.split(',').map(s=>parseInt(s.trim())).filter(n=>!isNaN(n));
+        let obtuse = document.getElementById('obtuseList').value.split(',').map(s=>parseInt(s.trim())).filter(n=>!isNaN(n));
+        let acuteOk = acute.length===2 && acute.includes(1) && acute.includes(4);
+        let rightOk = right.length===1 && right.includes(2);
+        let obtuseOk = obtuse.length===2 && obtuse.includes(3) && obtuse.includes(5);
+        let fb = document.getElementById('classFeedback');
+        if (acuteOk && rightOk && obtuseOk) {
+            fb.innerHTML = '<div class="correct-fb">Верная классификация! +5 очков</div>';
+            fb.style.display = 'block';
+            addPoints(5, 'next4Btn');
+        } else {
+            fb.innerHTML = '<div class="wrong-fb">Неверно. Правильно: острые — 1,4; прямоугольный — 2; тупоугольные — 3,5.</div>';
+            fb.style.display = 'block';
+        }
+    };
+
+    // Сцена 5: проверка деления
+    window.checkDivision = function() {
+        let ch1 = parseInt(document.getElementById('checkDiv1').value);
+        let ch2 = parseInt(document.getElementById('checkDiv2').value);
+        let div175 = parseInt(document.getElementById('div175').value);
+        let fb = document.getElementById('divFeedback');
+        if (ch1 === 864 && ch2 === 924 && div175 === 35) {
+            fb.innerHTML = '<div class="correct-fb">Все вычисления верны! +5 очков</div>';
+            fb.style.display = 'block';
+            addPoints(5, 'next5Btn');
+        } else {
+            fb.innerHTML = '<div class="wrong-fb">Проверьте: 216×4=864, 308×3=924, 175:5=35. Обсудите с напарником.</div>';
+            fb.style.display = 'block';
+        }
+    };
+
+    function shareResult() {
+        let grade = totalPoints >= 26 ? 5 : (totalPoints >= 20 ? 4 : (totalPoints >= 14 ? 3 : 2));
+        let text = `Я прошёл квест «Храм забытых углов» и набрал ${totalPoints} очков! Оценка ${grade}. Теперь я знаю виды треугольников! 🏛️🔺`;
+        if (navigator.share) navigator.share({title:'Мой результат', text:text});
+        else navigator.clipboard.writeText(text).then(()=>alert('Результат скопирован!'));
+    }
+
+    updateUI();
+    window.goToScene = goToScene;
+    window.shareResult = shareResult;
+</script>
+</body>
+</html>

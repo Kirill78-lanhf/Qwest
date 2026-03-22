@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О веб-квестах | Математика 3 класс</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/about.css">
+</head>
+<body>
+    <div class="page-transition"></div>
+    
+    <!-- Header (как на главной) -->
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>Математика 3 класс</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Главная</a></li>
+                    <li><a href="about.html" class="nav-link active">О веб-квестах</a></li>
+                    <li><a href="index.html#quests" class="nav-link">Все квесты</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero секция -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="about-hero-content slide-in-up">
+                <h1 class="about-hero-title">Веб-квесты в современном образовании</h1>
+                <p class="about-hero-subtitle">Инновационный подход к обучению математике в начальной школе</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">8</div>
+                        <div class="stat-label">уникальных квестов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">45+</div>
+                        <div class="stat-label">интерактивных заданий</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">вовлечённость</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Что такое веб-квест -->
+    <section class="definition-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Что такое веб-квест?</h2>
+                <p class="section-subtitle">Понятие, структура и особенности</p>
+            </div>
+            
+            <div class="definition-grid">
+                <div class="definition-card scale-up">
+                    <div class="card-icon">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3>Определение</h3>
+                    <p>Веб-квест — это проблемное задание с элементами ролевой игры, для выполнения которого используются информационные ресурсы Интернета. Это современная образовательная технология, сочетающая проектную деятельность и исследовательскую работу.</p>
+                </div>
+                
+                <div class="definition-card scale-up" style="animation-delay: 0.2s;">
+                    <div class="card-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Основная цель</h3>
+                    <p>Развитие у учащихся навыков критического мышления, творческого подхода к решению задач, умения работать с информацией и сотрудничать в команде при использовании современных цифровых технологий.</p>
+                </div>
+                
+                <div class="definition-card scale-up" style="animation-delay: 0.4s;">
+                    <div class="card-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Преимущества</h3>
+                    <p>Повышение мотивации, развитие самостоятельности, формирование цифровых компетенций, возможность дифференцированного обучения и реализации индивидуальных образовательных траекторий.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Структура веб-квеста -->
+    <section class="structure-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">Структура веб-квеста</h2>
+                <p class="section-subtitle">6 ключевых элементов успешного образовательного квеста</p>
+            </div>
+            
+            <div class="structure-timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="structure-item slide-in-left">
+                    <div class="item-number">01</div>
+                    <div class="item-content">
+                        <h3>Введение</h3>
+                        <p>Создание игровой ситуации, представление ролей и формулировка основной проблемы. Заинтересовывает учащихся и задает направление работы.</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                </div>
+                
+                <div class="structure-item slide-in-right" style="animation-delay: 0.1s;">
+                    <div class="item-number">02</div>
+                    <div class="item-content">
+                        <h3>Задание</h3>
+                        <p>Четко сформулированная задача, которую необходимо решить. Определяет конечный продукт деятельности учащихся (презентация, проект, отчет).</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                </div>
+                
+                <div class="structure-item slide-in-left" style="animation-delay: 0.2s;">
+                    <div class="item-number">03</div>
+                    <div class="item-content">
+                        <h3>Процесс</h3>
+                        <p>Пошаговые инструкции, распределение ролей в группе, описание последовательности действий и необходимых ресурсов для каждого этапа.</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                </div>
+                
+                <div class="structure-item slide-in-right" style="animation-delay: 0.3s;">
+                    <div class="item-number">04</div>
+                    <div class="item-content">
+                        <h3>Ресурсы</h3>
+                        <p>Ссылки на интернет-ресурсы, необходимые для выполнения задания. Включает текстовые материалы, видео, интерактивные элементы и т.д.</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-link"></i>
+                    </div>
+                </div>
+                
+                <div class="structure-item slide-in-left" style="animation-delay: 0.4s;">
+                    <div class="item-number">05</div>
+                    <div class="item-content">
+                        <h3>Оценка</h3>
+                        <p>Критерии оценивания результатов работы. Могут включать самооценку, взаимную оценку и оценку учителя по четким параметрам.</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="structure-item slide-in-right" style="animation-delay: 0.5s;">
+                    <div class="item-number">06</div>
+                    <div class="item-content">
+                        <h3>Заключение</h3>
+                        <p>Подведение итогов, рефлексия, обсуждение результатов и возможных путей дальнейшего исследования темы.</p>
+                    </div>
+                    <div class="item-icon">
+                        <i class="fas fa-flag-checkered"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Особенности и отличия -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Особенности и отличия</h2>
+                <p class="section-subtitle">Почему веб-квесты эффективнее традиционных методов</p>
+            </div>
+            
+            <div class="comparison-grid">
+                <div class="comparison-column">
+                    <div class="column-header">
+                        <div class="column-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>Веб-квесты</h3>
+                        <div class="column-badge active">Современно</div>
+                    </div>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Интерактивность</h4>
+                                <p>Активное участие учащихся на всех этапах</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Проблемный подход</h4>
+                                <p>Решение реальных задач и проблем</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Самостоятельность</h4>
+                                <p>Ученик — исследователь и создатель</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <div>
+                                <h4>Цифровые навыки</h4>
+                                <p>Развитие ИКТ-компетенций</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="comparison-column">
+                    <div class="column-header">
+                        <div class="column-icon">
+                            <i class="fas fa-tv"></i>
+                        </div>
+                        <h3>Традиционные методы</h3>
+                        <div class="column-badge">Классика</div>
+                    </div>
+                    
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>Пассивное восприятие</h4>
+                                <p>Ученик — слушатель и наблюдатель</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>Репродуктивный метод</h4>
+                                <p>Воспроизведение готовых знаний</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>Ограниченность</h4>
+                                <p>Мало возможностей для творчества</p>
+                            </div>
+                        </div>
+                        
+                        <div class="feature-item">
+                            <i class="fas fa-times-circle"></i>
+                            <div>
+                                <h4>Минимум технологий</h4>
+                                <p>Ограниченное использование ИКТ</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Важность внедрения -->
+    <section class="importance-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2 class="section-title">Важность внедрения в образовательный процесс</h2>
+                <p class="section-subtitle">Ключевые преимущества для современного образования</p>
+            </div>
+            
+            <div class="importance-grid">
+                <div class="importance-card scale-up">
+                    <div class="card-number">01</div>
+                    <h3>Соответствие ФГОС</h3>
+                    <p>Веб-квесты полностью соответствуют требованиям Федеральных государственных образовательных стандартов, развивая универсальные учебные действия.</p>
+                    <div class="card-footer">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Стандарты образования</span>
+                    </div>
+                </div>
+                
+                <div class="importance-card scale-up" style="animation-delay: 0.1s;">
+                    <div class="card-number">02</div>
+                    <h3>Развитие soft skills</h3>
+                    <p>Критическое мышление, коммуникация, креативность и коллаборация — ключевые навыки 21 века, развиваемые через веб-квесты.</p>
+                    <div class="card-footer">
+                        <i class="fas fa-brain"></i>
+                        <span>Гибкие навыки</span>
+                    </div>
+                </div>
+                
+                <div class="importance-card scale-up" style="animation-delay: 0.2s;">
+                    <div class="card-number">03</div>
+                    <h3>Цифровая грамотность</h3>
+                    <p>Формирование ИКТ-компетенций, безопасной работы в интернете и эффективного использования цифровых ресурсов.</p>
+                    <div class="card-footer">
+                        <i class="fas fa-laptop-code"></i>
+                        <span>Digital skills</span>
+                    </div>
+                </div>
+                
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Призыв к действию -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text slide-in-left">
+                    <h2>Готовы внедрить веб-квесты на своих уроках?</h2>
+                    <p>Начните с наших готовых материалов для 3 класса по математике. Все квесты соответствуют программе и легко интегрируются в учебный процесс.</p>
+                </div>
+                <div class="cta-buttons slide-in-right">
+                    <a href="index.html#quests" class="btn btn-primary btn-large">
+                        <i class="fas fa-rocket"></i>
+                        Смотреть все квесты
+                    </a>
+                    <a href="index.html" class="btn btn-secondary btn-large">
+                        <i class="fas fa-home"></i>
+                        На главную
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (как на главной) -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-calculator"></i>
+                    <span>Математические веб-квесты</span>
+                </div>
+                <p class="footer-text">Интерактивный образовательный проект для 3 класса</p>
+                <div class="footer-links">
+                    <a href="index.html">Главная</a>
+                    <a href="about.html">О веб-квестах</a>
+                    <a href="index.html#quests">Все квесты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

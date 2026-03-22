@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-квест: Тайна великого кузнеца | Математика 3 класс</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/animations.css">
+    <link rel="stylesheet" href="../css/quests.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .teacher-materials {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+        }
+        
+        .material-section {
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid rgba(67, 97, 238, 0.1);
+        }
+        
+        .material-section:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+        
+        .material-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .material-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+        
+        .material-header h3 {
+            margin: 0;
+            color: var(--secondary);
+            flex: 1;
+        }
+        
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .criteria-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid;
+        }
+        
+        .criteria-card.excellent {
+            border-left-color: #2ecc71;
+        }
+        
+        .criteria-card.good {
+            border-left-color: #f39c12;
+        }
+        
+        .criteria-card.satisfactory {
+            border-left-color: #e74c3c;
+        }
+        
+        .answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .answers-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .answers-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .answers-table tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .answers-table tr:hover {
+            background-color: #e9ecef;
+        }
+        
+        .methodology-steps {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .methodology-steps li {
+            padding: 15px;
+            margin-bottom: 15px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            padding-left: 70px;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .methodology-steps li:before {
+            content: attr(data-step);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .learning-objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .objective-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .objective-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .download-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .download-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            background: white;
+            border: 2px solid var(--primary);
+            border-radius: var(--radius-md);
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-fast);
+        }
+        
+        .download-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+    <div class="page-transition"></div>
+    
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-hammer"></i>
+                    <span>Математика 3 класс</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Главная</a></li>
+                    <li><a href="../about.html" class="nav-link">О веб-квестах</a></li>
+                    <li><a href="../index.html#quests" class="nav-link">Все квесты</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="quest-hero">
+        <div class="container">
+            <div class="quest-hero-content fade-in">
+                <div class="quest-badge">Квест 02</div>
+                <h1 class="quest-hero-title">Тайна великого кузнеца</h1>
+                <p class="quest-hero-subtitle">Интерактивное приключение по освоению письменного деления трёхзначных чисел на однозначные</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quest-details">
+        <div class="container">
+            <div class="quest-info-grid">
+                <div class="quest-info-card slide-in-left">
+                    <div class="info-icon">
+                        <i class="fas fa-anvil"></i>
+                    </div>
+                    <h3>Тема</h3>
+                    <p>Алгоритм письменного деления на однозначное число</p>
+                </div>
+                
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.1s;">
+                    <div class="info-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Цель</h3>
+                    <p>Сформировать навык письменного деления трёхзначных чисел на однозначные в игровой сюжетной форме</p>
+                </div>
+                
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.2s;">
+                    <div class="info-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3>Время</h3>
+                    <p>45–60 минут (1 урок + резерв)</p>
+                </div>
+                
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.3s;">
+                    <div class="info-icon">
+                        <i class="fas fa-user-astronaut"></i>
+                    </div>
+                    <h3>Формат работы</h3>
+                    <p>Индивидуальная, элементы парной работы</p>
+                </div>
+            </div>
+            
+            <div class="quest-description-section">
+                <h2 class="section-title slide-in-right">Описание квеста</h2>
+                <div class="description-content">
+                    <div class="description-text slide-in-up">
+                        <h3>Сюжет и содержание</h3>
+                        <p>Ученики попадают в кузницу легендарного мастера Громобоя. Его волшебный молот, выкованный с использованием древнего секрета деления металла, похищен злым колдуном Завидусом. Чтобы вернуть молот и спасти королевство, участникам предстоит пройти 8 испытаний кузнечного мастерства, каждое из которых закрепляет этапы алгоритма письменного деления трёхзначных чисел на однозначные.</p>
+                        
+                        <h3>Структура квеста (8 сцен):</h3>
+                        <ol class="methodology-steps">
+                            <li data-step="1">В кузнице Громобоя – знакомство с сюжетом и постановка цели.</li>
+                            <li data-step="2">Испытание 1 «Горн разума» – восстановление числовых цепочек (актуализация знаний).</li>
+                            <li data-step="3">Испытание 2 «Свиток алгоритма» – изучение пошагового алгоритма деления уголком.</li>
+                            <li data-step="4">Испытание 3 «Кузница примеров» – решение тренировочных примеров с проверкой.</li>
+                            <li data-step="5">Испытание 4 «Мешки с углём» – текстовая задача на нахождение количества по массе.</li>
+                            <li data-step="6">Испытание 5 «Самостоятельная ковка» – самостоятельное решение примеров с самопроверкой.</li>
+                            <li data-step="7">Испытание 6 «Весы судьбы» – решение простейших уравнений (умножение/деление).</li>
+                            <li data-step="8">Финал «Возвращение молота» – подведение итогов, рефлексия, награждение.</li>
+                        </ol>
+                        
+                        <h3>Образовательные задачи:</h3>
+                        <div class="learning-objectives">
+                            <div class="objective-card">
+                                <div class="objective-icon">
+                                    <i class="fas fa-calculator"></i>
+                                </div>
+                                <div>
+                                    <h4>Предметные результаты</h4>
+                                    <p>Освоение алгоритма письменного деления трёхзначных чисел на однозначные, умение применять его при решении примеров и задач.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="objective-card">
+                                <div class="objective-icon">
+                                    <i class="fas fa-brain"></i>
+                                </div>
+                                <div>
+                                    <h4>Метапредметные результаты</h4>
+                                    <p>Развитие логического мышления, алгоритмического подхода, умения самопроверки.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="objective-card">
+                                <div class="objective-icon">
+                                    <i class="fas fa-heart"></i>
+                                </div>
+                                <div>
+                                    <h4>Личностные результаты</h4>
+                                    <p>Формирование познавательного интереса к математике через игровой сюжет, воспитание настойчивости.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="description-sidebar slide-in-up" style="animation-delay: 0.2s;">
+                        <div class="sidebar-card">
+                            <h4><i class="fas fa-gamepad"></i> Интерактивный квест</h4>
+                            <p>Полностью готовый веб-квест с анимацией, системой начисления баллов и автоматическим выставлением оценки.</p>
+                            <a href="тайна_великого_кузнеца.html" target="_blank" class="btn btn-primary btn-block">
+                                <i class="fas fa-play-circle"></i>
+                                Запустить квест
+                            </a>
+                            <p class="small-text">Откроется в новой вкладке</p>
+                        </div>
+                        
+                        <div class="sidebar-card">
+                            <h4><i class="fas fa-graduation-cap"></i> Возрастная группа</h4>
+                            <ul>
+                                <li><i class="fas fa-child"></i> 3 класс</li>
+                                <li><i class="fas fa-clock"></i> 9–10 лет</li>
+                                <li><i class="fas fa-book"></i> УМК "Школа России"</li>
+                                <li><i class="fas fa-tag"></i> Раздел "Внетабличное умножение и деление"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Материалы для учителя с аккордеонами -->
+            <div class="teacher-materials slide-in-up">
+                <div class="materials-header">
+                    <div class="header-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <div class="header-content">
+                        <h2 class="materials-title">Материалы для учителя</h2>
+                        <p class="materials-subtitle">Полный комплект материалов для проведения веб-квеста «Тайна великого кузнеца»</p>
+                    </div>
+                    <div class="header-decoration">
+                        <div class="decoration-dot"></div>
+                        <div class="decoration-dot"></div>
+                        <div class="decoration-dot"></div>
+                    </div>
+                </div>
+                
+                <!-- Аккордеоны с материалами -->
+                <div class="accordion-container">
+                    <div class="accordion-item open">
+                        <div class="accordion-header">
+                            <div class="accordion-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="accordion-title">
+                                <h3>Методические рекомендации</h3>
+                                <p>Пошаговые инструкции по подготовке и проведению квеста</p>
+                            </div>
+                            <div class="accordion-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Подготовка:</strong> Проверить доступность интерактивного квеста на всех компьютерах/планшетах. Убедиться, что браузер поддерживает современные стандарты (Chrome, Edge, Firefox). Распечатать или вывести на экран таблицу ответов для быстрой проверки.</p>
+                                <p><strong>Ход урока:</strong></p>
+                                <ul>
+                                    <li><strong>Оргмомент (2 мин):</strong> Приветствие, создание эмоционального настроя (история о кузнеце).</li>
+                                    <li><strong>Введение в квест (3 мин):</strong> Демонстрация стартовой сцены, объяснение цели и системы оценивания (максимум 20 баллов).</li>
+                                    <li><strong>Прохождение (30 мин):</strong> Учащиеся работают индивидуально, в парах, группах. Учитель консультирует.</li>
+                                    <li><strong>Рефлексия и итог (5 мин):</strong> Обсуждение результатов, разбор типичных ошибок, финальная оценка.</li>
+                                </ul>
+                                <p><strong>Советы:</strong> Если учащийся не может решить задание, разрешите ему использовать алгоритм (сцена 3) как подсказку. Поощряйте фиксацию вычислений в тетради.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="accordion-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="accordion-title">
+                                <h3>Критерии оценивания и ответы</h3>
+                                <p>Система баллов и шкала оценок</p>
+                            </div>
+                            <div class="accordion-toggle">
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Максимальное количество баллов:</strong> 20 (начисляются автоматически внутри квеста).</p>
+                                <div class="criteria-grid">
+                                    <div class="criteria-card excellent">
+                                        <strong>Оценка «5»</strong><br>16–20 баллов
+                                    </div>
+                                    <div class="criteria-card good">
+                                        <strong>Оценка «4»</strong><br>12–15 баллов
+                                    </div>
+                                    <div class="criteria-card satisfactory">
+                                        <strong>Оценка «3»</strong><br>8–11 баллов
+                                    </div>
+                                </div>
+                                <p><strong>Распределение баллов по этапам:</strong></p>
+                                <ul>
+                                    <li>Испытание 1 (числовые цепочки) – 2 балла</li>
+                                    <li>Испытание 3 (первичные примеры) – 3 балла (по 1 за каждый верный ответ)</li>
+                                    <li>Испытание 4 (задача про мешки) – 3 балла</li>
+                                    <li>Испытание 5 (самостоятельная работа) – 4 балла (по 1 за пример)</li>
+                                    <li>Испытание 6 (уравнения) – 4 балла (по 1 за уравнение)</li>
+                                </ul>
+                                <p><strong>Правильные ответы:</strong></p>
+                                <table class="answers-table">
+                                    <thead>
+                                        <tr><th>Задание</th><th>Верный ответ</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Цепочка 1</td><td>500</td></tr>
+                                        <tr><td>Цепочка 2</td><td>350</td></tr>
+                                        <tr><td>936 : 3</td><td>312</td></tr>
+                                        <tr><td>486 : 2</td><td>243</td></tr>
+                                        <tr><td>848 : 4</td><td>212</td></tr>
+                                        <tr><td>Масса одного мешка</td><td>50</td></tr>
+                                        <tr><td>Количество мешков для 500 кг</td><td>10</td></tr>
+                                        <tr><td>892 : 4</td><td>223</td></tr>
+                                        <tr><td>546 : 2</td><td>273</td></tr>
+                                        <tr><td>429 : 3</td><td>143</td></tr>
+                                        <tr><td>847 : 7</td><td>121</td></tr>
+                                        <tr><td>x · 18 = 90</td><td>5</td></tr>
+                                        <tr><td>14 · x = 56</td><td>4</td></tr>
+                                        <tr><td>72 : x = 12</td><td>6</td></tr>
+                                        <tr><td>26 · x = 52</td><td>2</td></tr>
+                                    </tbody>
+                                </table>
+                                <p>После прохождения квест автоматически подсчитывает баллы и выводит итоговую оценку.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quest-navigation">
+                <a href="../index.html#quests" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Вернуться ко всем квестам
+                </a>
+                <a href="тайна_великого_кузнеца.html" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i>
+                    Начать интерактивный квест
+                </a>
+                <a href="quest3.html" class="btn btn-outline">
+                    Следующий квест
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-hammer"></i>
+                    <span>Математические веб-квесты</span>
+                </div>
+                <p class="footer-text">Интерактивный образовательный проект для 3 класса</p>
+                <div class="footer-links">
+                    <a href="../index.html">Главная</a>
+                    <a href="../about.html">О веб-квестах</a>
+                    <a href="../index.html#quests">Все квесты</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

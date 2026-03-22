@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Веб-квест: Храм забытых углов | Математика 3 класс</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4361ee;
+            --secondary: #3a0ca3;
+            --accent: #f72585;
+            --success: #4cc9f0;
+            --warning: #f9c74f;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --gradient-primary: linear-gradient(135deg, #4361ee 0%, #3a0ca3 100%);
+            --shadow-sm: 0 2px 4px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+            --radius-md: 12px;
+            --radius-lg: 20px;
+            --transition-fast: 0.2s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e9f0ff 100%);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--primary);
+            z-index: 9999;
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            box-shadow: var(--shadow-sm);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition-fast);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--dark);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero section */
+        .quest-hero {
+            background: var(--gradient-primary);
+            padding: 60px 0;
+            color: white;
+            text-align: center;
+        }
+
+        .quest-badge {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+        }
+
+        .quest-hero-title {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            font-weight: 800;
+        }
+
+        .quest-hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Main content */
+        .quest-details {
+            padding: 60px 0;
+        }
+
+        .quest-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .quest-info-card {
+            background: white;
+            padding: 30px 20px;
+            border-radius: var(--radius-lg);
+            text-align: center;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.3s ease;
+        }
+
+        .quest-info-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .quest-info-card h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            color: var(--secondary);
+            border-left: 5px solid var(--primary);
+            padding-left: 20px;
+        }
+
+        .description-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .description-text h3 {
+            color: var(--primary);
+            margin: 25px 0 15px;
+        }
+
+        .description-text h3:first-child {
+            margin-top: 0;
+        }
+
+        .methodology-steps {
+            list-style: none;
+            padding-left: 0;
+            margin: 20px 0;
+        }
+
+        .methodology-steps li {
+            padding: 15px;
+            margin-bottom: 12px;
+            background: white;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            padding-left: 70px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .methodology-steps li:before {
+            content: attr(data-step);
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 40px;
+            height: 40px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .learning-objectives {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .objective-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .objective-icon {
+            color: var(--primary);
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+            margin-bottom: 30px;
+        }
+
+        .sidebar-card h4 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .sidebar-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .sidebar-card li {
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient-primary);
+            color: white;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(67, 97, 238, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--warning);
+            color: var(--dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .btn-block {
+            width: 100%;
+            justify-content: center;
+        }
+
+        .small-text {
+            font-size: 0.8rem;
+            color: #6c757d;
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        /* Teacher materials */
+        .teacher-materials {
+            margin-top: 60px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #f0f2ff 100%);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            box-shadow: var(--shadow-md);
+        }
+
+        .materials-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .header-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .materials-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin: 0;
+        }
+
+        .materials-subtitle {
+            color: #6c757d;
+            margin: 5px 0 0;
+        }
+
+        .accordion-container {
+            margin-top: 20px;
+        }
+
+        .accordion-item {
+            background: white;
+            border-radius: var(--radius-md);
+            margin-bottom: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .accordion-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .accordion-header:hover {
+            background: #f8f9fa;
+        }
+
+        .accordion-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(67, 97, 238, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        .accordion-title h3 {
+            margin: 0;
+            font-size: 1.3rem;
+        }
+
+        .accordion-title p {
+            margin: 5px 0 0;
+            color: #6c757d;
+        }
+
+        .accordion-toggle {
+            margin-left: auto;
+            transition: transform 0.3s;
+        }
+
+        .accordion-item.open .accordion-toggle {
+            transform: rotate(180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .accordion-item.open .accordion-content {
+            max-height: 1000px;
+            transition: max-height 0.5s ease-in;
+        }
+
+        .accordion-body {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid #eee;
+        }
+
+        .criteria-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .criteria-card {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-sm);
+            border-left: 4px solid;
+        }
+
+        .criteria-card.excellent {
+            border-left-color: #2ecc71;
+        }
+
+        .criteria-card.good {
+            border-left-color: #f39c12;
+        }
+
+        .criteria-card.satisfactory {
+            border-left-color: #e74c3c;
+        }
+
+        .answers-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .answers-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        .answers-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .quest-navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 50px;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .footer {
+            background: var(--dark);
+            color: white;
+            padding: 40px 0;
+            margin-top: 60px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .footer-links a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in { animation: fadeIn 0.6s ease forwards; }
+        .slide-in-left { animation: slideInLeft 0.5s ease forwards; opacity: 0; animation-fill-mode: forwards; }
+        .slide-in-right { animation: slideInRight 0.5s ease forwards; opacity: 0; animation-fill-mode: forwards; }
+        .slide-in-up { animation: slideInUp 0.5s ease forwards; opacity: 0; animation-fill-mode: forwards; }
+
+        @media (max-width: 768px) {
+            .description-content {
+                grid-template-columns: 1fr;
+            }
+            .quest-hero-title {
+                font-size: 2rem;
+            }
+            .nav-menu {
+                display: none;
+            }
+            .hamburger {
+                display: flex;
+            }
+            .quest-navigation {
+                flex-direction: column;
+            }
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-transition"></div>
+
+    <header class="header">
+        <div class="container">
+            <nav class="navbar">
+                <div class="logo">
+                    <i class="fas fa-landmark"></i>
+                    <span>Математика 3 класс</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Главная</a></li>
+                    <li><a href="../about.html" class="nav-link">О веб-квестах</a></li>
+                    <li><a href="../index.html" class="nav-link">Все квесты</a></li>
+                </ul>
+                <div class="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="quest-hero">
+        <div class="container">
+            <div class="quest-hero-content fade-in">
+                <div class="quest-badge">Квест 04</div>
+                <h1 class="quest-hero-title">Храм забытых углов</h1>
+                <p class="quest-hero-subtitle">Приключенческий квест по теме «Виды треугольников» для 3 класса</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="quest-details">
+        <div class="container">
+            <div class="quest-info-grid">
+                <div class="quest-info-card slide-in-left">
+                    <div class="info-icon">
+                        <i class="fas fa-shapes"></i>
+                    </div>
+                    <h3>Тема</h3>
+                    <p>Виды треугольников по углам (остроугольный, прямоугольный, тупоугольный)</p>
+                </div>
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.1s;">
+                    <div class="info-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <h3>Цель</h3>
+                    <p>Научить различать треугольники по видам углов в игровой сюжетной форме, развивать коммуникативные навыки</p>
+                </div>
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.2s;">
+                    <div class="info-icon">
+                        <i class="fas fa-hourglass-half"></i>
+                    </div>
+                    <h3>Время</h3>
+                    <p>40 минут (1 урок)</p>
+                </div>
+                <div class="quest-info-card slide-in-left" style="animation-delay: 0.3s;">
+                    <div class="info-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Формат</h3>
+                    <p>Парная работа, групповое обсуждение</p>
+                </div>
+            </div>
+
+            <div class="quest-description-section">
+                <h2 class="section-title slide-in-right">Описание квеста</h2>
+                <div class="description-content">
+                    <div class="description-text slide-in-up">
+                        <h3>Сюжет и содержание</h3>
+                        <p>В древнем храме хранился кристалл Мудрости, рассыпавшийся на три осколка — каждый осколок спрятан за загадками о треугольниках. Ученики в роли помощников фараона вместе с напарником проходят 6 испытаний: изучают виды треугольников, распознают их по чертежам, решают текстовые задачи (сравнение похожих условий), классифицируют треугольники по заданным углам и закрепляют вычислительные навыки (проверка деления умножением). В конце квеста кристалл собирается, и команда получает награду.</p>
+                        
+                        <h3>Структура квеста (7 этапов):</h3>
+                        <ol class="methodology-steps">
+                            <li data-step="1">Легенда о трёх углах – введение, мотивация, знакомство с задачей.</li>
+                            <li data-step="2">Зал трёх путей – повторение определений и первичное распознавание.</li>
+                            <li data-step="3">Лабиринт теней – выбор остроугольного треугольника по визуальному образу (парное обсуждение).</li>
+                            <li data-step="4">Зал спорщиков – решение двух похожих текстовых задач, сравнение решений.</li>
+                            <li data-step="5">Сокровищница классификации – распределение пяти треугольников по видам.</li>
+                            <li data-step="6">Стена вычислений – проверка деления умножением (закрепление вычислительного навыка).</li>
+                            <li data-step="7">Кристалл собран! – рефлексия, итоговая оценка.</li>
+                        </ol>
+                        
+                        <h3>Образовательные задачи:</h3>
+                        <div class="learning-objectives">
+                            <div class="objective-card">
+                                <div class="objective-icon"><i class="fas fa-shapes"></i></div>
+                                <div>
+                                    <h4>Предметные</h4>
+                                    <p>Умение различать треугольники по углам, применять правило проверки деления умножением.</p>
+                                </div>
+                            </div>
+                            <div class="objective-card">
+                                <div class="objective-icon"><i class="fas fa-comments"></i></div>
+                                <div>
+                                    <h4>Метапредметные</h4>
+                                    <p>Развитие коммуникативных навыков (работа в паре, аргументация), логического мышления.</p>
+                                </div>
+                            </div>
+                            <div class="objective-card">
+                                <div class="objective-icon"><i class="fas fa-gem"></i></div>
+                                <div>
+                                    <h4>Личностные</h4>
+                                    <p>Повышение интереса к геометрии, формирование ответственности за общий результат.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="description-sidebar slide-in-up" style="animation-delay: 0.2s;">
+                        <div class="sidebar-card">
+                            <h4><i class="fas fa-gamepad"></i> Интерактивный квест</h4>
+                            <p>Полностью готовый веб-квест с анимацией, системой баллов и автоматическим выставлением оценки.</p>
+                            <a href="квест4.html" target="_blank" class="btn btn-primary btn-block">
+                                <i class="fas fa-play-circle"></i>
+                                Запустить квест
+                            </a>
+                            <p class="small-text">Откроется в новой вкладке</p>
+                        </div>
+                        <div class="sidebar-card">
+                            <h4><i class="fas fa-graduation-cap"></i> Возрастная группа</h4>
+                            <ul>
+                                <li><i class="fas fa-child"></i> 3 класс</li>
+                                <li><i class="fas fa-clock"></i> 9–10 лет</li>
+                                <li><i class="fas fa-book"></i> УМК «Школа России»</li>
+                                <li><i class="fas fa-tag"></i> Геометрический материал, виды треугольников</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Материалы для учителя -->
+            <div class="teacher-materials slide-in-up">
+                <div class="materials-header">
+                    <div class="header-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                    <div>
+                        <h2 class="materials-title">Материалы для учителя</h2>
+                        <p class="materials-subtitle">Комплект для проведения веб-квеста «Храм забытых углов»</p>
+                    </div>
+                </div>
+
+                <div class="accordion-container">
+                    <div class="accordion-item open">
+                        <div class="accordion-header">
+                            <div class="accordion-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                            <div class="accordion-title">
+                                <h3>Методические рекомендации</h3>
+                                <p>Пошаговая инструкция по проведению квеста</p>
+                            </div>
+                            <div class="accordion-toggle"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Подготовка:</strong> Убедитесь, что все устройства имеют доступ к веб-квесту (локально или через сеть). Разделите класс на пары (можно постоянные или случайные). Подготовьте тетради для записей и черновики для геометрических построений.</p>
+                                <p><strong>Ход урока:</strong></p>
+                                <ul>
+                                    <li><strong>Оргмомент (3 мин):</strong> Расскажите легенду о пирамиде, настройте на командную работу.</li>
+                                    <li><strong>Прохождение квеста (35 мин):</strong> Пары последовательно выполняют задания. Учитель наблюдает, при необходимости направляет обсуждение в парах. Особое внимание уделите этапам, где требуется совместное решение (задача, классификация).</li>
+                                    <li><strong>Рефлексия (7 мин):</strong> Обсудите, какие треугольники было сложнее всего распознать, какие приёмы помогли. Выставьте итоговые оценки по накопленным баллам.</li>
+                                </ul>
+                                <p><strong>Советы:</strong> Поощряйте детей проговаривать вслух свои рассуждения. Если пара не может договориться, предложите аргументировать свою точку зрения. Для этапа с чертежами можно попросить детей нарисовать свои примеры треугольников. На этапе «Стена вычислений» обратите внимание на связь с темой «Проверка деления умножением» — это повторение ранее изученного.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <div class="accordion-header">
+                            <div class="accordion-icon"><i class="fas fa-star"></i></div>
+                            <div class="accordion-title">
+                                <h3>Критерии оценивания и ответы</h3>
+                                <p>Система баллов и шкала оценок</p>
+                            </div>
+                            <div class="accordion-toggle"><i class="fas fa-chevron-down"></i></div>
+                        </div>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Максимальное количество баллов:</strong> 30 (начисляются автоматически внутри квеста).</p>
+                                <div class="criteria-grid">
+                                    <div class="criteria-card excellent"><strong>Оценка «5»</strong><br>26–30 баллов</div>
+                                    <div class="criteria-card good"><strong>Оценка «4»</strong><br>20–25 баллов</div>
+                                    <div class="criteria-card satisfactory"><strong>Оценка «3»</strong><br>14–19 баллов</div>
+                                </div>
+                                <p><strong>Распределение баллов по этапам:</strong></p>
+                                <ul>
+                                    <li>Зал трёх путей (выбор прямоугольного треугольника) – 2 балла</li>
+                                    <li>Лабиринт теней (остроугольный треугольник) – 3 балла</li>
+                                    <li>Зал спорщиков (две текстовые задачи) – 5 баллов</li>
+                                    <li>Сокровищница классификации – 5 баллов</li>
+                                    <li>Стена вычислений (проверка деления) – 5 баллов</li>
+                                    <li>Дополнительные бонусы за полное выполнение – до 10 баллов (в квесте распределено)</li>
+                                </ul>
+                                <p><strong>Правильные ответы:</strong></p>
+                                <table class="answers-table">
+                                    <thead>
+                                        <tr><th>Задание</th><th>Верный ответ</th></table>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Зал трёх путей (прямоугольный треугольник)</td><td>Прямоугольный</td></tr>
+                                        <tr><td>Лабиринт теней (остроугольный)</td><td>Треугольник 1</td></tr>
+                                        <tr><td>Задача А (платья из второго куска)</td><td>4</td></tr>
+                                        <tr><td>Задача Б (платья из всей ткани)</td><td>10</td></tr>
+                                        <tr><td>Остроугольные треугольники (по углам)</td><td>1, 4</td></tr>
+                                        <tr><td>Прямоугольный треугольник</td><td>2</td></tr>
+                                        <tr><td>Тупоугольные треугольники</td><td>3, 5</td></tr>
+                                        <tr><td>Проверка: 216 × 4</td><td>864</td></tr>
+                                        <tr><td>Проверка: 308 × 3</td><td>924</td></tr>
+                                        <tr><td>175 : 5</td><td>35</td></tr>
+                                    </tbody>
+                                </table>
+                                <p>После прохождения квест автоматически подсчитывает баллы и выводит итоговую оценку. Учитель может сверить итог с таблицей.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quest-navigation">
+                <a href="../index.html" class="btn btn-secondary">
+                    <i class="fas fa-arrow-left"></i> Вернуться ко всем квестам
+                </a>
+                <a href="квест4.html" target="_blank" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i> Начать интерактивный квест
+                </a>
+                <a href="#" class="btn btn-outline">
+                    Следующий квест <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-logo">
+                <i class="fas fa-landmark"></i>
+                <span>Математические веб-квесты</span>
+            </div>
+            <p class="footer-text">Интерактивный образовательный проект для 3 класса</p>
+            <div class="footer-links">
+                <a href="#">Главная</a>
+                <a href="#">О веб-квестах</a>
+                <a href="#">Все квесты</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Аккордеон
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                item.classList.toggle('open');
+            });
+        });
+
+        // Мобильное меню (упрощённое)
+        const hamburger = document.querySelector('.hamburger');
+        const navMenu = document.querySelector('.nav-menu');
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('show');
+            });
+        }
+    </script>
+</body>
+</html>

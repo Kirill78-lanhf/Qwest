@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Веб-квест: Остров сокровищ — проверка деления умножением</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Roboto:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #0a2f3a 0%, #1b4f5e 100%);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* Контейнер квеста */
+        .quest {
+            max-width: 1300px;
+            width: 100%;
+            background: #fef3d6;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" opacity="0.05"><path fill="%23855e3a" d="M400,100 L450,200 L400,300 L350,200 Z M200,400 L300,450 L200,500 L100,450 Z M600,400 L700,450 L600,500 L500,450 Z M400,600 L450,700 L400,800 L350,700 Z"/><circle cx="400" cy="400" r="80" fill="none" stroke="%23855e3a" stroke-width="4"/></svg>');
+            border-radius: 60px 60px 40px 40px;
+            box-shadow: 0 30px 40px rgba(0,0,0,0.5), inset 0 1px 4px rgba(255,255,200,0.8);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 8px solid #f0bc6e;
+        }
+
+        /* Шапка пиратская */
+        .pirate-header {
+            background: #2f2216;
+            padding: 8px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 6px solid #e6b15c;
+            color: #f7d98c;
+        }
+        .pirate-header h1 {
+            font-family: 'Pirata One', cursive;
+            font-size: 2.2rem;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #3a280e;
+        }
+        .score-board {
+            background: #1f160e;
+            padding: 5px 20px;
+            border-radius: 40px;
+            font-size: 1.7rem;
+            font-weight: bold;
+            color: gold;
+            box-shadow: inset 0 0 0 2px #e6b15c, 0 5px 0 #0a0602;
+        }
+        .progress-area {
+            background: #2b1f12;
+            padding: 8px 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            border-bottom: 3px solid #c29a4a;
+        }
+        .stage-name {
+            font-weight: bold;
+            color: #ffd58c;
+            background: #4a3520;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+        }
+        .progress-bar {
+            flex: 1;
+            background: #382812;
+            border-radius: 30px;
+            height: 20px;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px #00000044;
+        }
+        .progress-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #e0a500, #ffcc44);
+            border-radius: 30px;
+            transition: width 0.4s ease;
+        }
+        .map-icon {
+            font-size: 1.8rem;
+        }
+
+        /* Основная часть сцен */
+        .scenes-container {
+            padding: 25px 30px;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+        .scene {
+            display: none;
+            animation: fadeZoom 0.5s ease;
+        }
+        .scene.active {
+            display: block;
+        }
+        @keyframes fadeZoom {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            font-family: 'Pirata One', cursive;
+            font-size: 2.2rem;
+            color: #c2772b;
+            border-left: 12px solid #d68b2c;
+            padding-left: 20px;
+            margin: 5px 0 20px 0;
+        }
+
+        /* Карточка персонажа (большой портрет) */
+        .character {
+            display: flex;
+            background: #fffaec;
+            border-radius: 50px 20px 20px 50px;
+            border: 4px solid #d99e45;
+            margin: 20px 0;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 8px 8px 0 #734c24;
+        }
+        .avatar {
+            width: 160px;
+            height: 160px;
+            background: #ead2a4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            border: 5px solid #c2853a;
+            margin: 12px;
+            background: radial-gradient(circle at 30% 30%, #fff2cf, #ffd89a);
+        }
+        .talk {
+            flex: 1;
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 35px;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin: 15px;
+            box-shadow: inset 0 1px 5px #c29a6a, 0 5px 10px rgba(0,0,0,0.1);
+        }
+        .talk p {
+            margin: 8px 0;
+        }
+
+        /* Блоки заданий */
+        .task-card {
+            background: #f9eacb;
+            border-radius: 50px;
+            padding: 25px;
+            margin: 25px 0;
+            border: 3px dashed #e2a443;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        .math-example {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 35px;
+            font-size: 1.5rem;
+            font-family: monospace;
+            border: 2px solid #d48d3b;
+        }
+        .input-number {
+            background: #2b2b1f;
+            border: 3px solid #f5b642;
+            padding: 10px 15px;
+            font-size: 1.5rem;
+            width: 150px;
+            text-align: center;
+            border-radius: 50px;
+            color: #ffd966;
+            font-weight: bold;
+            margin: 0 10px;
+        }
+        .btn {
+            background: #a76b2f;
+            border: none;
+            padding: 12px 28px;
+            font-size: 1.3rem;
+            font-weight: bold;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 6px 0 #4d2e12;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            margin: 10px 5px;
+        }
+        .btn:active {
+            transform: translateY(3px);
+            box-shadow: 0 2px 0 #4d2e12;
+        }
+        .btn-primary {
+            background: #2f6b47;
+            box-shadow: 0 6px 0 #1d462e;
+        }
+        .nav-btn {
+            background: #a0522d;
+        }
+        .feedback {
+            padding: 15px;
+            border-radius: 30px;
+            margin: 15px 0;
+            display: none;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+        .correct-feedback { background: #b6e2b6; color: #1a4d1a; border-left: 10px solid #2e7d32; }
+        .wrong-feedback { background: #f8cfcf; color: #991f1f; border-left: 10px solid #c7362b; }
+
+        .treasure {
+            background: radial-gradient(circle at 30% 20%, #ffdf99, #d4a373);
+            border-radius: 70px;
+            padding: 40px;
+            text-align: center;
+            border: 8px double gold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+        }
+
+        @media (max-width: 750px) {
+            .character { flex-direction: column; text-align: center; }
+            .avatar { width: 120px; height: 120px; font-size: 3.5rem; }
+            .talk { font-size: 1rem; }
+            .input-number { width: 100px; font-size: 1.2rem; }
+            .btn { padding: 8px 16px; font-size: 1rem; }
+            h2 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="quest">
+    <div class="pirate-header">
+        <h1><i class="fas fa-map"></i> Остров сокровищ</h1>
+        <div class="score-board"><i class="fas fa-gem"></i> <span id="totalScore">0</span></div>
+    </div>
+    <div class="progress-area">
+        <span class="stage-name" id="stageName">Таверна</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <i class="fas fa-compass map-icon"></i>
+    </div>
+    <div class="scenes-container" id="scenesContainer">
+        <!-- СЦЕНА 0: ВСТУПЛЕНИЕ -->
+        <div class="scene active" id="scene0">
+            <h2><i class="fas fa-skull-crossbones"></i> Зов капитана</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-user-astronaut"></i></div>
+                <div class="talk">
+                    <p><strong>Капитан Джек Морской Коготь</strong> <i class="fas fa-crown"></i></p>
+                    <p>«Йо-хо-хо! Приветствую, юный искатель приключений! Моя команда нашла старую карту, ведущую к сундуку с Золотым попугаем. Но проклятие: каждая клетка открывается только после того, как ты проверишь деление умножением! Без проверки сокровище не появится.</p>
+                    <p>Поможешь мне? Пройди все испытания, и мы разделим добычу!»</p>
+                </div>
+            </div>
+            <div class="task-card">
+                <p><i class="fas fa-treasure-chest"></i> <strong>Миссия:</strong> научиться проверять деление с помощью умножения и помочь капитану открыть сундук. В конце тебя ждёт диплом настоящего кладоискателя!</p>
+            </div>
+            <div class="navigation">
+                <div></div>
+                <button class="btn btn-primary" onclick="goToScene(1)"><i class="fas fa-ship"></i> Отплываем!</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 1: УСТНЫЙ СЧЁТ (РАЗМИНКА) -->
+        <div class="scene" id="scene1">
+            <h2><i class="fas fa-calculator"></i> Бухта устного счёта</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-parrot"></i></div>
+                <div class="talk"><p><strong>Попугай Коко</strong> «Кри-кри! Прежде чем искать сокровища, нужно разогнать мозги! Реши устные примеры и запиши ответы через запятую. Капитан проверит!»</p></div>
+            </div>
+            <div class="task-card">
+                <div class="math-example">
+                    <p>1) Уменьшаемое 27, вычитаемое 8 → разность? <input type="number" class="input-number" id="oral1"></p>
+                    <p>2) Разность 90 и 70 увеличь на 4 десятка → ? <input type="number" class="input-number" id="oral2"></p>
+                    <p>3) Какое число на 9 больше, чем 53? <input type="number" class="input-number" id="oral3"></p>
+                    <p>4) Частное чисел 18 и 6 → ? <input type="number" class="input-number" id="oral4"></p>
+                    <p>5) Сумму 40 и 60 уменьши на 2 десятка → ? <input type="number" class="input-number" id="oral5"></p>
+                </div>
+                <button class="btn" onclick="checkOral()"><i class="fas fa-check-double"></i> Проверить</button>
+                <div id="oralFeedback" class="feedback"></div>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(0)"><i class="fas fa-arrow-left"></i> Назад</button>
+                <button class="btn btn-primary" id="next1Btn" disabled onclick="goToScene(2)">Вперёд →</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 2: ОТКРЫТИЕ НОВОГО ЗНАНИЯ (проверка деления) -->
+        <div class="scene" id="scene2">
+            <h2><i class="fas fa-scroll"></i> Секретная карта</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-crown"></i></div>
+                <div class="talk"><p><strong>Капитан</strong> «Слушай внимательно! Чтобы проверить деление, нужно частное умножить на делитель. Если получится делимое — значит, всё верно! Смотри: 81 : 3 = 27. Проверка: 27 × 3 = 81.»</p></div>
+            </div>
+            <div class="task-card">
+                <p>🔍 <strong>Алгоритм проверки деления умножением:</strong></p>
+                <ul style="margin-left: 2rem; font-size: 1.2rem;">
+                    <li>1. Найди частное.</li>
+                    <li>2. Умножь частное на делитель.</li>
+                    <li>3. Сравни результат с делимым.</li>
+                    <li>4. Если равны — деление выполнено верно!</li>
+                </ul>
+                <div class="math-example" style="margin-top:15px;">
+                    <p>Проверь пример: 58 : 2 = 29. Сделай проверку (запиши результат): <input type="number" class="input-number" id="check58" placeholder="?"> (проверка: частное × делитель)</p>
+                    <button class="btn" onclick="checkUnderstanding()"><i class="fas fa-magic"></i> Проверить понимание</button>
+                    <div id="understandFeedback" class="feedback"></div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(1)">Назад</button>
+                <button class="btn btn-primary" id="next2Btn" disabled onclick="goToScene(3)">Дальше</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 3: ПЕРВИЧНОЕ ЗАКРЕПЛЕНИЕ (примеры с проверкой) -->
+        <div class="scene" id="scene3">
+            <h2><i class="fas fa-cog"></i> Испытание «Проверка боем»</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-parrot"></i></div>
+                <div class="talk"><p><strong>Коко</strong> «Теперь твоя очередь! Реши примеры и выполни проверку. Введи только результат деления (частное). Мы проверим!»</p></div>
+            </div>
+            <div class="task-card">
+                <div class="math-example">
+                    <p>387 : 3 = <input type="number" class="input-number" id="prim1"></p>
+                    <p>483 : 3 = <input type="number" class="input-number" id="prim2"></p>
+                    <p>670 : 2 = <input type="number" class="input-number" id="prim3"></p>
+                </div>
+                <button class="btn" onclick="checkPrimary()"><i class="fas fa-anchor"></i> Проверить</button>
+                <div id="primaryFeedback" class="feedback"></div>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(2)">Назад</button>
+                <button class="btn btn-primary" id="next3Btn" disabled onclick="goToScene(4)">Далее</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 4: ЗАДАЧА ПРО МОЛОКО (двумя способами) -->
+        <div class="scene" id="scene4">
+            <h2><i class="fas fa-milk"></i> Пиратский припасы</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-crown"></i></div>
+                <div class="talk"><p>«На корабле 9 бидонов молока по 40 литров. Когда часть отвезли в госпиталь, осталось 4 бидона. Сколько литров отвезли? Реши задачу двумя способами!»</p></div>
+            </div>
+            <div class="task-card">
+                <p><strong>Способ 1:</strong> Сначала узнай, сколько бидонов отвезли → <input type="number" class="input-number" id="way1_bid"> (бидонов), затем литров: <input type="number" class="input-number" id="way1_litres"></p>
+                <p><strong>Способ 2:</strong> Найди литров в 9 бидонах: <input type="number" class="input-number" id="way2_total">, литров в 4 бидонах: <input type="number" class="input-number" id="way2_ost">, вычти: <input type="number" class="input-number" id="way2_result"></p>
+                <button class="btn" onclick="checkMilkTask()"><i class="fas fa-flask"></i> Сдать задание</button>
+                <div id="milkFeedback" class="feedback"></div>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(3)">Назад</button>
+                <button class="btn btn-primary" id="next4Btn" disabled onclick="goToScene(5)">Вперёд</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 5: САМОСТОЯТЕЛЬНАЯ РАБОТА + УРАВНЕНИЯ -->
+        <div class="scene" id="scene5">
+            <h2><i class="fas fa-puzzle-piece"></i> Лагуна уравнений</h2>
+            <div class="character">
+                <div class="avatar"><i class="fas fa-parrot"></i></div>
+                <div class="talk"><p>«Реши примеры и уравнения. Не забудь сделать проверку! (введи только результат деления)»</p></div>
+            </div>
+            <div class="task-card">
+                <div class="math-example">
+                    <p>864 : 4 = <input type="number" class="input-number" id="indep1"></p>
+                    <p>924 : 3 = <input type="number" class="input-number" id="indep2"></p>
+                    <p>764 : 4 = <input type="number" class="input-number" id="indep3"></p>
+                    <hr>
+                    <p><i class="fas fa-equals"></i> Реши уравнения:</p>
+                    <p>x · 18 = 90  → x = <input type="number" class="input-number" id="eq1"></p>
+                    <p>14 · x = 56 → x = <input type="number" class="input-number" id="eq2"></p>
+                    <p>23 · x = 92 → x = <input type="number" class="input-number" id="eq3"></p>
+                </div>
+                <button class="btn" onclick="checkSelfAndEq()"><i class="fas fa-check-circle"></i> Проверить всё</button>
+                <div id="selfFeedback" class="feedback"></div>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(4)">Назад</button>
+                <button class="btn btn-primary" id="next5Btn" disabled onclick="goToScene(6)">К сокровищу!</button>
+            </div>
+        </div>
+
+        <!-- СЦЕНА 6: ФИНАЛ – СОКРОВИЩЕ -->
+        <div class="scene" id="scene6">
+            <div class="treasure">
+                <i class="fas fa-gem" style="font-size: 5rem; color: gold;"></i>
+                <h2 style="color: #ffd966; border: none;">Сундук открыт!</h2>
+                <p style="font-size:1.5rem;">Поздравляю! Ты научился проверять деление умножением и помог капитану найти сокровища.</p>
+                <div class="final-score" style="margin: 25px; background: #ecd896; border-radius: 40px; padding: 15px;">
+                    <p>Твой итоговый счёт: <strong id="finalScoreSpan">0</strong> монет</p>
+                    <p>Оценка: <strong id="finalGradeSpan">5</strong></p>
+                </div>
+                <p><i class="fas fa-feather-alt"></i> Рефлексия: Что нового узнал? Как проверить деление?</p>
+                <button class="btn" onclick="location.reload()"><i class="fas fa-redo-alt"></i> Пройти квест снова</button>
+                <button class="btn btn-primary" onclick="shareResult()"><i class="fas fa-share-alt"></i> Поделиться победой</button>
+            </div>
+            <div class="navigation">
+                <button class="btn nav-btn" onclick="goToScene(5)">Назад</button>
+                <button class="btn" onclick="location.reload()">Заново</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Глобальные переменные
+    let totalPoints = 0;
+    let stageUnlocked = [true, false, false, false, false, false, false]; // scene0 unlocked always
+    let maxPoints = 30;   // примерное максимальное кол-во
+    const currentSceneId = 0;
+
+    // Получить элементы прогресса
+    function updateProgressAndScore() {
+        document.getElementById("totalScore").innerText = totalPoints;
+        let progressPercent = (totalPoints / maxPoints) * 100;
+        if (progressPercent > 100) progressPercent = 100;
+        document.getElementById("progressFill").style.width = progressPercent + "%";
+        // Изменение названия этапа по сцене (необязательно)
+        const sceneNames = ["Таверна", "Бухта устного счёта", "Секретная карта", "Испытание боем", "Пиратские припасы", "Лагуна уравнений", "Сокровище"];
+        const activeScene = document.querySelector(".scene.active").id;
+        let idx = parseInt(activeScene.slice(-1));
+        if (!isNaN(idx) && idx < sceneNames.length) document.getElementById("stageName").innerHTML = sceneNames[idx];
+    }
+
+    function unlockNextScene(currentIdx, nextBtnId) {
+        let btn = document.getElementById(nextBtnId);
+        if (btn) btn.disabled = false;
+    }
+
+    function addPoints(points, nextBtnId) {
+        totalPoints += points;
+        updateProgressAndScore();
+        if (nextBtnId) unlockNextScene(null, nextBtnId);
+    }
+
+    function goToScene(sceneNumber) {
+        if (sceneNumber === 0) {
+            // всегда можно вернуться
+            document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+            document.getElementById(`scene${sceneNumber}`).classList.add("active");
+            updateProgressAndScore();
+            return;
+        }
+        // проверка, открыта ли сцена
+        if (sceneNumber <= 6 && stageUnlocked[sceneNumber] !== true) {
+            // не открыта, но если мы переходим кнопкой назад, разрешим
+            if (sceneNumber < currentSceneId) {
+                // назад всегда можно
+                document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+                document.getElementById(`scene${sceneNumber}`).classList.add("active");
+                updateProgressAndScore();
+                return;
+            }
+            alert("Сначала выполните задание на текущем этапе!");
+            return;
+        }
+        document.querySelectorAll(".scene").forEach(scene => scene.classList.remove("active"));
+        document.getElementById(`scene${sceneNumber}`).classList.add("active");
+        updateProgressAndScore();
+        if (sceneNumber === 6) {
+            let grade = totalPoints >= 26 ? 5 : (totalPoints >= 20 ? 4 : (totalPoints >= 14 ? 3 : 2));
+            document.getElementById("finalScoreSpan").innerText = totalPoints;
+            document.getElementById("finalGradeSpan").innerText = grade;
+        }
+    }
+
+    // 1. Устный счёт
+    function checkOral() {
+        let a1 = parseInt(document.getElementById("oral1").value);
+        let a2 = parseInt(document.getElementById("oral2").value);
+        let a3 = parseInt(document.getElementById("oral3").value);
+        let a4 = parseInt(document.getElementById("oral4").value);
+        let a5 = parseInt(document.getElementById("oral5").value);
+        let correct = 0;
+        if (a1 === 19) correct++;
+        if (a2 === 60) correct++;
+        if (a3 === 62) correct++;
+        if (a4 === 3) correct++;
+        if (a5 === 80) correct++;
+        let fb = document.getElementById("oralFeedback");
+        if (correct === 5) {
+            fb.innerHTML = '<div class="correct-feedback">⭐ Идеально! +5 монет</div>';
+            fb.style.display = "block";
+            addPoints(5, "next1Btn");
+            stageUnlocked[1] = true;
+        } else {
+            fb.innerHTML = `<div class="wrong-feedback">Верно ${correct} из 5. Правильные ответы: 19, 60, 62, 3, 80. Попробуй ещё!</div>`;
+            fb.style.display = "block";
+            addPoints(correct, null);
+        }
+    }
+
+    // 2. Понимание проверки (58:2=29 проверка 58)
+    function checkUnderstanding() {
+        let checkVal = parseInt(document.getElementById("check58").value);
+        let fb = document.getElementById("understandFeedback");
+        if (checkVal === 58) {
+            fb.innerHTML = '<div class="correct-feedback">Верно! Проверка: 29×2=58. Молодец! +3 очка</div>';
+            fb.style.display = "block";
+            addPoints(3, "next2Btn");
+            stageUnlocked[2] = true;
+        } else {
+            fb.innerHTML = '<div class="wrong-feedback">Неверно. Проверка: 29 * 2 = 58. Попробуй ещё.</div>';
+            fb.style.display = "block";
+        }
+    }
+
+    // 3. Первичные примеры 387:3, 483:3, 670:2
+    function checkPrimary() {
+        let p1 = parseInt(document.getElementById("prim1").value);
+        let p2 = parseInt(document.getElementById("prim2").value);
+        let p3 = parseInt(document.getElementById("prim3").value);
+        let correct = 0;
+        if (p1 === 129) correct++;
+        if (p2 === 161) correct++;
+        if (p3 === 335) correct++;
+        let fb = document.getElementById("primaryFeedback");
+        if (correct === 3) {
+            fb.innerHTML = '<div class="correct-feedback">Отлично! Все примеры решены верно. +4 очка</div>';
+            fb.style.display = "block";
+            addPoints(4, "next3Btn");
+            stageUnlocked[3] = true;
+        } else {
+            fb.innerHTML = `<div class="wrong-feedback">Правильно ${correct} из 3. Ответы: 129, 161, 335. Попробуй снова.</div>`;
+            fb.style.display = "block";
+            addPoints(correct, null);
+        }
+    }
+
+    // 4. Задача про молоко
+    function checkMilkTask() {
+        let way1_bid = parseInt(document.getElementById("way1_bid").value);
+        let way1_litres = parseInt(document.getElementById("way1_litres").value);
+        let way2_total = parseInt(document.getElementById("way2_total").value);
+        let way2_ost = parseInt(document.getElementById("way2_ost").value);
+        let way2_result = parseInt(document.getElementById("way2_result").value);
+        let ok1 = (way1_bid === 5 && way1_litres === 200);
+        let ok2 = (way2_total === 360 && way2_ost === 160 && way2_result === 200);
+        let fb = document.getElementById("milkFeedback");
+        if (ok1 && ok2) {
+            fb.innerHTML = '<div class="correct-feedback">Великолепно! Два способа решены правильно. +5 монет</div>';
+            fb.style.display = "block";
+            addPoints(5, "next4Btn");
+            stageUnlocked[4] = true;
+        } else {
+            fb.innerHTML = '<div class="wrong-feedback">Проверь: 1) 9-4=5 бидонов; 5*40=200 л. 2) 9*40=360, 4*40=160, 360-160=200. Попробуй ещё.</div>';
+            fb.style.display = "block";
+        }
+    }
+
+    // 5. Самостоятельная + уравнения
+    function checkSelfAndEq() {
+        let s1 = parseInt(document.getElementById("indep1").value);
+        let s2 = parseInt(document.getElementById("indep2").value);
+        let s3 = parseInt(document.getElementById("indep3").value);
+        let eq1 = parseInt(document.getElementById("eq1").value);
+        let eq2 = parseInt(document.getElementById("eq2").value);
+        let eq3 = parseInt(document.getElementById("eq3").value);
+        let correct = 0;
+        if (s1 === 216) correct++;
+        if (s2 === 308) correct++;
+        if (s3 === 191) correct++;
+        if (eq1 === 5) correct++;
+        if (eq2 === 4) correct++;
+        if (eq3 === 4) correct++;
+        let fb = document.getElementById("selfFeedback");
+        if (correct === 6) {
+            fb.innerHTML = '<div class="correct-feedback">✨ Потрясающе! Все примеры и уравнения верны. +8 монет ✨</div>';
+            fb.style.display = "block";
+            addPoints(8, "next5Btn");
+            stageUnlocked[5] = true;
+        } else {
+            fb.innerHTML = `<div class="wrong-feedback">Верно ${correct} из 6. Ответы: 216, 308, 191; уравнения: 5, 4, 4. Исправь ошибки!</div>`;
+            fb.style.display = "block";
+            addPoints(correct, null);
+        }
+    }
+
+    function shareResult() {
+        let grade = totalPoints >= 26 ? 5 : (totalPoints >= 20 ? 4 : (totalPoints >= 14 ? 3 : 2));
+        let text = `Я прошёл квест «Остров сокровищ» и набрал ${totalPoints} монет! Оценка ${grade}. Проверка деления умножением — это легко! 🏴‍☠️💰`;
+        if (navigator.share) {
+            navigator.share({ title: 'Мой результат', text: text });
+        } else {
+            navigator.clipboard.writeText(text).then(() => alert("Результат скопирован! Поделись с друзьями."));
+        }
+    }
+
+    // Инициализация прогресса
+    updateProgressAndScore();
+    // Начальная разблокировка сцены 0
+    stageUnlocked[0] = true;
+    window.goToScene = goToScene;
+    window.checkOral = checkOral;
+    window.checkUnderstanding = checkUnderstanding;
+    window.checkPrimary = checkPrimary;
+    window.checkMilkTask = checkMilkTask;
+    window.checkSelfAndEq = checkSelfAndEq;
+    window.shareResult = shareResult;
+    // дополнительно, чтобы после возврата прогресс обновлялся
+    window.addEventListener('load', () => {
+        updateProgressAndScore();
+    });
+</script>
+</body>
+</html>

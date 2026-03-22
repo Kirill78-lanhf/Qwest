@@ -1,0 +1,260 @@
+// Mobile menu toggle
+const hamburger = document.querySelector('.hamburger');
+const navMenu = document.querySelector('.nav-menu');
+
+hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navMenu.classList.toggle('active');
+});
+
+// Close mobile menu when clicking on a link
+document.querySelectorAll('.nav-link').forEach(n => n.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navMenu.classList.remove('active');
+}));
+
+// Улучшенные плавные переходы между страницами
+document.addEventListener('DOMContentLoaded', () => {
+    const pageTransition = document.querySelector('.page-transition');
+    
+    // Функция для плавного появления страницы
+    const fadeInPage = () => {
+        document.body.style.opacity = '0';
+        document.body.style.transition = 'opacity 0.6s ease';
+        
+        setTimeout(() => {
+            document.body.style.opacity = '1';
+            if (pageTransition) {
+                pageTransition.style.transform = 'translateY(-100%)';
+                setTimeout(() => {
+                    pageTransition.style.display = 'none';
+                }, 800);
+            }
+        }, 100);
+    };
+    
+    // Функция для перехода на другую страницу
+    const navigateToPage = (url) => {
+        if (pageTransition) {
+            pageTransition.style.display = 'block';
+            pageTransition.style.transform = 'translateY(0)';
+            
+            setTimeout(() => {
+                window.location.href = url;
+            }, 600);
+        } else {
+            window.location.href = url;
+        }
+    };
+    
+    // Инициализация страницы
+    fadeInPage();
+    
+    // Добавляем обработчики для всех внутренних ссылок
+    document.querySelectorAll('a[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        
+        // Исключаем внешние ссылки, якоря и специальные ссылки
+        if (href && 
+            !href.startsWith('http') && 
+            !href.startsWith('#') && 
+            !href.startsWith('mailto:') && 
+            !href.startsWith('tel:') &&
+            (href.endsWith('.html') || href === 'about' || href.includes('quests/')) &&
+            !link.classList.contains('no-transition')) {
+            
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Добавляем класс active к текущей ссылке
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                navigateToPage(href);
+            });
+        }
+    });
+    
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            const targetId = this.getAttribute('href');
+            if (targetId === '#') return;
+            
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+                window.scrollTo({
+                    top: targetElement.offsetTop - 100,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    // Добавляем активный класс к текущей странице в навигации
+    const currentPage = window.location.pathname.split('/').pop();
+    document.querySelectorAll('.nav-link').forEach(link => {
+        const linkHref = link.getAttribute('href');
+        if (linkHref === currentPage || 
+            (currentPage === '' && linkHref === 'index.html') ||
+            (currentPage === 'index.html' && linkHref === 'index.html')) {
+            link.classList.add('active');
+        }
+    });
+    
+    // Intersection Observer для анимаций при скролле
+    const observerOptions = {
+        threshold: 0.1,
+        rootMargin: '0px 0px -100px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('animated');
+            }
+        });
+    }, observerOptions);
+    
+    // Наблюдаем за элементами для анимации
+    document.querySelectorAll('.quest-card, .info-box, .section-title, .feature-card, .structure-item').forEach(el => {
+        observer.observe(el);
+    });
+    
+    // Эффект параллакса для героя
+    window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            hero.style.transform = `translateY(${scrolled * 0.1}px)`;
+        }
+    });
+});
+
+// Вкладки для раздела "Сюжет и структура"
+document.addEventListener('DOMContentLoaded', () => {
+    // Вкладки сюжета
+    const storyTabs = document.querySelectorAll('.story-tabs .tab-item');
+    const storyTabPanes = document.querySelectorAll('.tabs-content .tab-pane');
+    
+    if (storyTabs.length > 0 && storyTabPanes.length > 0) {
+        storyTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const tabId = tab.getAttribute('data-tab');
+                
+                // Убираем активный класс у всех вкладок
+                storyTabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.querySelector('.tab-indicator').style.opacity = '0';
+                    t.querySelector('.tab-indicator').style.transform = 'scaleX(0.5)';
+                });
+                
+                // Добавляем активный класс текущей вкладке
+                tab.classList.add('active');
+                tab.querySelector('.tab-indicator').style.opacity = '1';
+                tab.querySelector('.tab-indicator').style.transform = 'scaleX(1)';
+                
+                // Скрываем все панели и показываем нужную
+                storyTabPanes.forEach(pane => pane.classList.remove('active'));
+                document.getElementById(tabId).classList.add('active');
+                
+                // Запускаем анимацию для активного таймлайна
+                if (tabId === 'structure') {
+                    animateTimeline();
+                }
+            });
+        });
+    }
+    
+    // Анимация таймлайна структуры
+    function animateTimeline() {
+        const timelineSteps = document.querySelectorAll('.timeline-step');
+        const pathDots = document.querySelectorAll('.path-dot');
+        
+        // Анимация появления шагов с задержкой
+        timelineSteps.forEach((step, index) => {
+            step.style.transitionDelay = `${index * 0.1}s`;
+            step.classList.add('active');
+        });
+        
+        // Анимация точек на линии
+        pathDots.forEach((dot, index) => {
+            setTimeout(() => {
+                dot.classList.add('active');
+            }, index * 100);
+        });
+    }
+    
+    // Взаимодействие с точками на линии таймлайна
+    const pathDots = document.querySelectorAll('.path-dot');
+    if (pathDots.length > 0) {
+        pathDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const stepNumber = dot.getAttribute('data-step');
+                
+                // Убираем активный класс у всех точек
+                pathDots.forEach(d => d.classList.remove('active'));
+                
+                // Добавляем активный класс текущей точке
+                dot.classList.add('active');
+                
+                // Прокручиваем к соответствующему шагу
+                const targetStep = document.querySelector(`.timeline-step[data-step="${stepNumber}"]`);
+                if (targetStep) {
+                    targetStep.scrollIntoView({ 
+                        behavior: 'smooth', 
+                        block: 'center' 
+                    });
+                }
+            });
+        });
+    }
+    
+    // Анимация прогресс-бара
+    const progressSteps = document.querySelectorAll('.progress-step');
+    if (progressSteps.length > 0) {
+        progressSteps.forEach((step, index) => {
+            step.addEventListener('mouseenter', () => {
+                step.style.transform = 'scale(1.05)';
+            });
+            
+            step.addEventListener('mouseleave', () => {
+                step.style.transform = 'scale(1)';
+            });
+        });
+    }
+    
+    // Автоматическое переключение между точками при прокрутке
+    const timelineContainer = document.querySelector('.structure-timeline');
+    if (timelineContainer) {
+        let activeStep = 1;
+        
+        function updateActiveStep() {
+            const steps = document.querySelectorAll('.timeline-step');
+            const viewportHeight = window.innerHeight;
+            const scrollPosition = window.scrollY;
+            
+            steps.forEach((step, index) => {
+                const rect = step.getBoundingClientRect();
+                if (rect.top >= 0 && rect.top <= viewportHeight * 0.7) {
+                    activeStep = index + 1;
+                    
+                    // Обновляем активные точки
+                    pathDots.forEach(dot => dot.classList.remove('active'));
+                    const activeDot = document.querySelector(`.path-dot[data-step="${activeStep}"]`);
+                    if (activeDot) {
+                        activeDot.classList.add('active');
+                    }
+                }
+            });
+        }
+        
+        // Запускаем при загрузке страницы
+        updateActiveStep();
+        
+        // Обновляем при прокрутке
+        window.addEventListener('scroll', updateActiveStep);
+    }
+});
